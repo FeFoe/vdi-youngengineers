@@ -2,7 +2,8 @@
 # Richtet die Website auf einer frischen Debian-VM/LXC ein (idempotent, erneut ausführbar).
 #
 #   sudo ./einrichten.sh --vorschau PASSWORT   # nicht indexiert, Passwortschutz (Benutzer: vdi)
-#   sudo ./einrichten.sh --live                # öffentlich
+#   sudo ./einrichten.sh --oeffentlich         # öffentlich, aber nicht indexiert (kein Passwort)
+#   sudo ./einrichten.sh --live                # öffentlich, Suchmaschinen erlaubt
 #
 # Umgebung (optional):
 #   YE_DOMAINS="vdiye.foerster.engineer, young-engineers.vdi-hh.de"   Domains für Caddy
@@ -14,8 +15,8 @@ MODUS="${1:-}"
 PASSWORT="${2:-}"
 case "$MODUS" in
   --vorschau) [ -n "$PASSWORT" ] || { echo "Passwort fehlt: --vorschau PASSWORT" >&2; exit 1; } ;;
-  --live) ;;
-  *) echo "Aufruf: $0 --vorschau PASSWORT | --live" >&2; exit 1 ;;
+  --oeffentlich|--live) ;;
+  *) echo "Aufruf: $0 --vorschau PASSWORT | --oeffentlich | --live" >&2; exit 1 ;;
 esac
 
 HUGO_VERSION="0.169.0"
@@ -49,7 +50,8 @@ if [ ! -f "$BASIS/repo/data/kontakt_whatsapp.yaml" ]; then
 fi
 
 echo "== Umgebung (/etc/default/ye-website)"
-VORSCHAU=0; [ "$MODUS" = "--vorschau" ] && VORSCHAU=1
+# HUGO_VORSCHAU=1: robots.txt verbietet alles, noindex im Meta-Tag (Vorschau und öffentlich ohne Index)
+VORSCHAU=0; [ "$MODUS" != "--live" ] && VORSCHAU=1
 cat > /etc/default/ye-website <<EOF
 HUGO_BASEURL=$BASEURL
 HUGO_VORSCHAU=$VORSCHAU
@@ -66,17 +68,21 @@ cat > /etc/systemd/system/caddy.service.d/ye-domains.conf <<EOF
 [Service]
 Environment="YE_DOMAINS=$DOMAINS"
 EOF
-if [ "$VORSCHAU" = 1 ]; then
-  HASH=$(caddy hash-password --plaintext "$PASSWORT")
-  cat > /etc/caddy/ye-zugang.caddy <<EOF
+case "$MODUS" in
+  --vorschau)
+    HASH=$(caddy hash-password --plaintext "$PASSWORT")
+    cat > /etc/caddy/ye-zugang.caddy <<EOF
 basicauth {
 	vdi $HASH
 }
 header X-Robots-Tag "noindex, nofollow"
 EOF
-else
-  : > /etc/caddy/ye-zugang.caddy
-fi
+    ;;
+  --oeffentlich)
+    echo 'header X-Robots-Tag "noindex, nofollow"' > /etc/caddy/ye-zugang.caddy ;;
+  --live)
+    : > /etc/caddy/ye-zugang.caddy ;;
+esac
 cp "$BASIS/repo/deploy/Caddyfile" /etc/caddy/Caddyfile
 systemctl daemon-reload
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
@@ -87,4 +93,4 @@ systemctl start ye-termine.service
 systemctl --no-pager --lines=5 status ye-termine.service || true
 
 echo "Fertig. Modus: $MODUS · Domains: $DOMAINS"
-[ "$VORSCHAU" = 1 ] && echo "Zugang: Benutzer „vdi“, Passwort wie angegeben."
+[ "$MODUS" = "--vorschau" ] && echo "Zugang: Benutzer „vdi“, Passwort wie angegeben."
