@@ -186,9 +186,16 @@
       <li class="step step-member">
         <span class="step-n" aria-hidden="true">4</span>
         <h3>VDI-Mitglied werden</h3>
+        {{- $ak := $k.aktionscode }}
+        {{- if and $ak $ak.code (now.Before ((time.AsTime $ak.bis).AddDate 0 0 1)) }}
+        <p>Exklusive Events, Coaching und das bundesweite Netzwerk. <b>Aktuell mit Code {{ $ak.text }}:</b> Gib beim Beitritt den Aktionscode ein.</p>
+        <a class="btn blue sm" href="{{ $k.mitgliedschaft }}" target="_blank" rel="noopener">Aktionscode <b>{{ $ak.code }}</b> nutzen{{ $neu }}</a>
+        <p class="mail-klein">Gilt bis {{ (time.AsTime $ak.bis).Format "02.01.2006" }} (Aktion zum Young Professionals Summit).</p>
+        {{- else }}
         <p>Exklusive Events, Coaching und das bundesweite Netzwerk. <b>Frag uns vorher nach einem Rabattcode:</b> Wir haben oft Codes für eine vergünstigte Mitgliedschaft.</p>
         <a class="btn blue sm" href="#kontakt" data-wa="rabatt" aria-haspopup="dialog">Rabattcode per WhatsApp anfragen</a>
         <p class="mail-klein">oder per E-Mail: <a href="mailto:{{ $k.email }}?subject={{ "Rabattcode VDI-Mitgliedschaft" | urlquery }}">{{ $k.email }}</a></p>
+        {{- end }}
         <a class="step-link" href="{{ $k.mitgliedschaft }}" target="_blank" rel="noopener">Mitgliedschaft ansehen{{ $neu }}</a>
       </li>
     </ol>

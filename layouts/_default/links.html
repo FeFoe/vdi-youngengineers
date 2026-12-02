@@ -98,14 +98,36 @@
     {{- end }}
     {{- end }}
 
+    {{- /* Befristete Links (bis = letzter Tag) fallen danach automatisch weg; hervor = oberhalb von „Mehr“ */ -}}
+    {{- $links := slice -}}
+    {{- range hugo.Data.links -}}
+      {{- if or (not .bis) (now.Before ((time.AsTime .bis).AddDate 0 0 1)) }}{{ $links = $links | append . }}{{ end -}}
+    {{- end -}}
+    {{- $hervor := where $links "hervor" true }}
+    {{- with $hervor }}
+    <h2 class="lk-h">Jetzt anmelden</h2>
+    {{- range . }}
+    <a class="lk-btn lk-hervor" href="{{ .url }}" rel="noopener">
+      <span class="lk-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ index $ICONS .icon | default (index $ICONS "web") | safeHTML }}</svg></span>
+      <span class="lk-txt"><b>{{ .titel }}</b>{{ with .text }}<span>{{ . }}</span>{{ end }}</span>
+    </a>
+    {{- end }}
+    {{- end }}
+
     <h2 class="lk-h">Mehr</h2>
-    {{- range hugo.Data.links }}
+    {{- range where $links "hervor" "ne" true }}
     {{- $extern := hasPrefix .url "http" }}
     {{- $ziel := cond $extern .url (.url | relURL) }}
     {{- if eq .url "/termine.ics" }}{{ $ziel = partial "kalender-abo.html" $ }}{{ end }}
     <a class="lk-btn" href="{{ $ziel }}"{{ if $extern }} rel="noopener"{{ end }}>
       <span class="lk-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ index $ICONS .icon | default (index $ICONS "web") | safeHTML }}</svg></span>
+      {{- $ak := $k.aktionscode }}
+      {{- $aktiv := and $ak $ak.code (now.Before ((time.AsTime $ak.bis).AddDate 0 0 1)) }}
+      {{- if and $aktiv (eq .icon "mitglied") }}
+      <span class="lk-txt"><b>{{ .titel }}: Code {{ $ak.code }}</b><span>{{ $ak.text }}, gilt bis {{ (time.AsTime $ak.bis).Format "02.01.2006" }}</span></span>
+      {{- else }}
       <span class="lk-txt"><b>{{ .titel }}</b>{{ with .text }}<span>{{ . }}</span>{{ end }}</span>
+      {{- end }}
     </a>
     {{- end }}
   </nav>
