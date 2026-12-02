@@ -39,6 +39,7 @@ sudo systemctl start ye-termine.service     # neu bauen
 | Modus | Aufruf | Wirkung |
 |---|---|---|
 | Vorschau | `einrichten.sh --vorschau PASSWORT` | Passwortschutz (Benutzer `vdi`), `robots.txt` verbietet alles, `noindex` in Meta-Tag und Header |
+| Öffentlich | `einrichten.sh --oeffentlich` | ohne Passwort erreichbar, Suchmaschinen weiter ausgesperrt (`robots.txt`, `noindex`) |
 | Live | `einrichten.sh --live` | öffentlich, Suchmaschinen erlaubt |
 
 Umschalten = Skript erneut mit dem anderen Modus aufrufen. Der Modus steht in `/etc/default/ye-website` (`HUGO_VORSCHAU`) und `/etc/caddy/ye-zugang.caddy`.
@@ -56,6 +57,15 @@ Sobald der CNAME steht (setzt die Geschäftsstelle des Bezirksvereins), das Skri
 sudo YE_DOMAINS="young-engineers.vdi-hh.de, vdiye.foerster.engineer" YE_BASEURL="https://young-engineers.vdi-hh.de/" \
      bash /srv/ye-website/repo/deploy/einrichten.sh --live
 ```
+
+Aktueller Betrieb (Proxmox-LXC hinter Cloudflare-Tunnel, Caddy nur auf Port 8080 ohne eigenes HTTPS), öffentlich ohne Suchmaschinen:
+
+```sh
+sudo YE_DOMAINS="http://:8080" YE_BASEURL="https://young-engineers.vdi-hh.de/" \
+     bash /srv/ye-website/repo/deploy/einrichten.sh --oeffentlich
+```
+
+Der Tunnel „vdiye“ leitet `vdiye.foerster.engineer` und `young-engineers.vdi-hh.de` an `localhost:8080`. `young-engineers.vdi-hh.de` ist in der Cloudflare-Zone `foerster.engineer` als Custom Hostname mit Origin `vdiye.foerster.engineer` eingetragen.
 
 ## Alltag
 
