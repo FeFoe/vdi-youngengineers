@@ -8,6 +8,13 @@ instagramName: "@vdi_youngengineers_hamburg"
 vdiSeite: https://www.vdi.de/netzwerke-community/bezirksvereine/hamburger-bezirksverein-ev/netzwerke-aktivitaeten/young-engineers
 mitgliedschaft: https://www.vdi.de/mitgliedschaft
 
+# Aktionscode für die Mitgliedschaft (Young Professionals Summit 2027). Bis zum Datum (einschließlich) zeigen Startseite
+# und Linkseite den Code direkt; danach erscheint wieder der Button „Rabattcode anfragen“. Leeren/Löschen = sofort Anfrage-Button.
+aktionscode:
+  code: BBN3
+  text: 3 Monate kostenfrei testen
+  bis: "2027-01-22"
+
 leitungsteam:
   - name: Hendrik Husung
     rolle: Leitungsteam
