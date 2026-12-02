@@ -269,3 +269,21 @@ html{overflow-x:clip}
   .overlay{transition:background .2s ease}
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){.detail,.match,.overlay{transition:none}}
+
+/* Befristete Aktionskarte unter dem Hero (data/links.yaml: hervor + karte + bis) */
+.aktion{background:var(--accent);color:#fff;position:relative;overflow:hidden}
+.aktion-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;padding-block:20px;position:relative}
+.aktion-signet{position:absolute;right:-24px;top:50%;width:130px;height:130px;transform:translateY(-50%);fill:#fff;opacity:.08;pointer-events:none}
+.aktion-datum{margin:0;min-width:84px;padding:8px 12px;border-radius:10px;background:#fff;color:var(--accent);display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;line-height:1.15;text-align:center}
+.aktion-datum b{font-family:var(--f-display);font-size:26px;line-height:1}
+.aktion-txt h2{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,28px);line-height:1.1;margin:0;color:#fff}
+.aktion-txt p{margin:4px 0 0;font-size:15px;color:#E4EEFB}
+.aktion-cta{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.aktion-cta span{font-size:12.5px;color:#E4EEFB}
+.aktion-btn{background:#fff;color:var(--accent);border-color:#fff}
+.aktion-btn:hover{background:#E9EFF9}
+.aktion-btn:focus-visible{outline:3px solid #9DD0F4;outline-offset:3px}
+@media (max-width:720px){
+  .aktion-in{grid-template-columns:auto minmax(0,1fr);gap:14px}
+  .aktion-cta{grid-column:1/-1;flex-direction:row;justify-content:space-between;width:100%}
+}

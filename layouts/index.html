@@ -19,6 +19,28 @@
   <svg class="ye-signet" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 2h18v18h-6V8H12z"/><path d="M2 12h18v18h-6V18H2z"/></svg>
 </section>
 
+{{- /* Befristete Aktionskarte (erster Link mit hervor + karte in data/links.yaml, nur bis zum Datum bis) */ -}}
+{{- $aktion := dict -}}
+{{- range hugo.Data.links -}}
+  {{- if and .hervor .karte (not $aktion) (or (not .bis) (now.Before ((time.AsTime .bis).AddDate 0 0 1))) }}{{ $aktion = . }}{{ end -}}
+{{- end -}}
+{{- with $aktion }}
+<section class="aktion" aria-labelledby="aktion-h">
+  <div class="wrap aktion-in">
+    <svg class="aktion-signet" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 2h18v18h-6V8H12z"/><path d="M2 12h18v18h-6V18H2z"/></svg>
+    <p class="aktion-datum" aria-hidden="true"><b>{{ .karte.tag }}</b>{{ .karte.monat }}</p>
+    <div class="aktion-txt">
+      <h2 id="aktion-h">{{ .titel }}</h2>
+      <p>{{ .karte.zeile }}</p>
+    </div>
+    <div class="aktion-cta">
+      <a class="btn aktion-btn" href="{{ .url }}" target="_blank" rel="noopener">Jetzt anmelden{{ $neu }}</a>
+      {{- with .bis }}<span>Anmeldung bis {{ (time.AsTime .).Format "2.1." }}</span>{{ end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
 <section class="strip" aria-labelledby="strip-h">
   <div class="wrap strip-head">
     <div><h2 class="strip-h" id="strip-h">Unsere letzten Stammtische</h2>
