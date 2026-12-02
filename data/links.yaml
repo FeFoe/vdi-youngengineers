@@ -4,12 +4,18 @@
 # icon: termine, kalender, vdi, mitglied, idee, mail, web
 # bis: JJJJ-MM-TT – Link wird ab dem Folgetag automatisch ausgeblendet (z. B. Anmeldeschluss).
 # hervor: true – Link steht hervorgehoben direkt unter den Terminen, vor „Mehr“.
+#   Der erste Link mit hervor und karte erscheint zusätzlich als Karte unter dem Hero der Startseite
+#   (karte: tag, monat, zeile). Gleiches Ablaufdatum (bis) wie auf der Linkseite.
 - titel: Young Professionals Summit 2027
   text: 5.–7. März in Bielefeld · Anmeldung bis 22.1.
   url: https://www.vdi.de/mitgliedschaft/veranstaltungen/detail/young-professionals-summit-2027
   icon: termine
   hervor: true
   bis: "2027-01-22"
+  karte:
+    tag: 5.–7.
+    monat: März 2027
+    zeile: Bielefeld · Werksbesuche bei CLAAS und Fraunhofer IEM · ab 110 €
 - titel: Alle Termine der Young Engineers
   text: Programm mit Filtern, Merkliste und Karte
   url: /#termine
