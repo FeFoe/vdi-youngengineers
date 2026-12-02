@@ -39,6 +39,6 @@ disableKinds = ["taxonomy", "term", "RSS"]
   beschreibung = "Das Ingenieurnetzwerk für Studierende und Berufseinsteiger*innen in Hamburg: Stammtische, Exkursionen und Vorträge von VDI Hamburger Bezirksverein e. V. – Young Engineers."
   traeger = "VDI Hamburger Bezirksverein e. V."
   # Vorschaubild für WhatsApp, LinkedIn, Instagram & Co. (wird automatisch auf 1200 × 630 px zugeschnitten)
-  teilenBild = "fotos/202604.jpg"
-  teilenBildAlt = "Young Engineers beim Stammtisch in Hamburg"
+  teilenBild = "teilen/vorschau.png"
+  teilenBildAlt = "VDI-Logo mit dem Schriftzug Young Engineers Hamburg"
   quellcode = "https://github.com/FeFoe/vdi-youngengineers"
