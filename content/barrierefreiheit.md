@@ -1,6 +1,6 @@
 ---
 title: Erklärung zur Barrierefreiheit
-description: Stand der Barrierefreiheit der Website von VDI Hamburger Bezirksverein e. V. – Young Engineers.
+description: Stand der Barrierefreiheit der Website der VDI Young Engineers im Hamburger Bezirksverein e. V.
 ---
 
 Wir möchten, dass alle Menschen diese Website nutzen können. Maßstab sind die Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA und die europäische Norm EN 301 549, auf die das Barrierefreiheitsstärkungsgesetz (BFSG) und der European Accessibility Act verweisen.
@@ -32,4 +32,4 @@ Ist dir eine Barriere aufgefallen? Schreib uns an [hamburg@young-engineers.vdi.d
 
 Wenn du mit unserer Antwort nicht zufrieden bist, kannst du dich an die Marktüberwachungsstelle der Länder für die Barrierefreiheit von Produkten und Dienstleistungen (MLBF) in Magdeburg wenden.
 
-Hinweis: Auf dieser Website wird keine künstliche Intelligenz eingesetzt, die gegenüber Besucher*innen Entscheidungen trifft oder Inhalte erzeugt. Pflichten aus der KI-Verordnung (AI Act) entstehen dadurch nicht.
+Hinweis: Auf dieser Website wird keine künstliche Intelligenz eingesetzt, die gegenüber Besuchenden Entscheidungen trifft oder Inhalte erzeugt. Pflichten aus der KI-Verordnung (AI Act) entstehen dadurch nicht.

@@ -1,6 +1,6 @@
 ---
 title: Datenschutzerklärung
-description: Wie die Website von VDI Hamburger Bezirksverein e. V. – Young Engineers mit personenbezogenen Daten umgeht.
+description: Wie die Website der VDI Young Engineers im Hamburger Bezirksverein e. V. mit personenbezogenen Daten umgeht.
 ---
 
 Kurz gesagt: Diese Website setzt keine Cookies, nutzt kein Tracking und keine Analysewerkzeuge und lädt keine Inhalte von fremden Servern. Schriften, Bilder und die Karte liegen auf unserem eigenen Server.
@@ -46,7 +46,7 @@ Wenn du uns eine E-Mail schreibst, verarbeiten wir deine Angaben, um deine Anfra
 
 ## Termine von vdi.de
 
-Ein Programm auf unserem Server ruft einmal täglich die öffentlichen Veranstaltungsseiten auf vdi.de ab. Adressen von Veranstaltungsorten werden einmalig über den Dienst Nominatim (OpenStreetMap Foundation) in Kartenkoordinaten umgewandelt. Dabei werden nur Adressen von Veranstaltungsorten übermittelt, keine Daten von Besucher*innen.
+Ein Programm auf unserem Server ruft einmal täglich die öffentlichen Veranstaltungsseiten auf vdi.de ab. Adressen von Veranstaltungsorten werden einmalig über den Dienst Nominatim (OpenStreetMap Foundation) in Kartenkoordinaten umgewandelt. Dabei werden nur Adressen von Veranstaltungsorten übermittelt, keine Daten von Besuchenden.
 
 ## Deine Rechte
 

@@ -26,6 +26,6 @@
   {{- (resources.FromString (printf "kalender/ak/%s.txt" $schluessel) (printf "%s\n" (delimit (index $proAk $schluessel | default slice) "\n"))).Publish -}}
 {{- end -}}
 {{- with resources.Get "kalender/auswahl.caddy" -}}
-  {{- $kopf := partial "kalender/kopf.html" "VDI Hamburg – Young Engineers: meine Arbeitskreise" | strings.TrimSpace -}}
+  {{- $kopf := partial "kalender/kopf.html" "VDI Young Engineers Hamburg: meine Arbeitskreise" | strings.TrimSpace -}}
   {{- (resources.FromString "kalender/auswahl.ics" (printf "%s\n%s\nEND:VCALENDAR\n" $kopf (strings.TrimSpace .Content))).Publish -}}
 {{- end -}}
