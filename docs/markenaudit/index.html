@@ -244,12 +244,12 @@ html:has(body.druck){height:auto}
 <script>
 "use strict";
 const DATEN = {nachher: window.MESSUNG};
-const LIVE = "https://young-engineers.vdi-hh.de/", COMMIT = "6145741";
+const LIVE = "https://young-engineers.vdi-hh.de/", COMMIT = "6763694";
 const LIVE_NAME = LIVE.replace(/^https:\/\/|\/$/g,"");
 const REPO = "V:/src/vdi-youngengineers/";
 /* Seitenbilder der Regelwerke liegen nur lokal unter referenz/ (intern, nicht im Repository) */
 const REF = "../../referenz/markenaudit/handbuch/";
-const ZEILEN = {"layouts/partials/fuss.html|fuss-marke": 7, "assets/css/ergaenzungen.css|.fuss-marke{grid-column": 95, "assets/css/ergaenzungen.css|.site-in{padding-block:14px}": 290, "static/favicon.svg|<path": 1, "assets/css/ergaenzungen.css|.botschaft::before": 336, "assets/css/ergaenzungen.css|.botschaft{--m:24px": 335, "layouts/index.html|class=\"botschaft\"": 14, "content/_index.md|ueberschrift:": 4, "layouts/index.html|hero-kopf": 7, "content/_index.md|titelbild:": 5, "assets/css/ergaenzungen.css|.hero-kopf{grid-column": 307, "assets/css/ergaenzungen.css|@media (min-width:961px){": 319, "layouts/index.html|Steht vor dem Bild": 10, "assets/css/seite.css|--cta:#FE5A00": 18, "assets/css/seite.css|--accent-hover:#002B73": 13, "assets/css/seite.css|.btn.primary:hover": 174, "assets/css/ergaenzungen.css|.fuss-copy{": 105, "assets/css/seite.css|--map-land:": 237, "assets/css/ergaenzungen.css|.dachzeile{margin:0": 299, "assets/css/seite.css|.nc-kicker{": 262, "assets/css/ergaenzungen.css|(min-width:1100px){.botschaft{--m:40px}": 341, "assets/css/ergaenzungen.css|.sec-h,.strip-h{font-size": 201, "assets/css/ergaenzungen.css|b,strong{font-weight:700}": 203, "assets/css/schriften.css|NunitoSans-Bold": 5, "assets/css/ergaenzungen.css|@media (min-width:861px){.sec-lede": 351, "assets/css/seite.css|.hero .lede": 254, "assets/css/seite.css|--f-display:": 36, "assets/css/seite.css|.mapbox figcaption": 293, "assets/css/ergaenzungen.css|.format-liste .bildrecht{": 145, "assets/css/seite.css|.shot figcaption": 415, "assets/css/ergaenzungen.css|.cway-haupt .clabel": 31, "assets/css/seite.css|.step-link{": 345, "assets/css/ergaenzungen.css|.fuss-spalte a{": 102, "assets/css/seite.css|.btn.primary{": 173, "assets/css/seite.css|.btn.blue{": 256, "assets/css/seite.css|.badge{": 105, "assets/css/ergaenzungen.css|.prose ul>li::before": 346, "content/_index.md|einleitung:": 7, "data/angebote.yaml|Ingenieurinnen, Ingenieure": 12, "assets/js/app.js|<dt>Ausrichtung</dt>": 148, "layouts/index.html|Ausrichtung filtern": 95, "hugo.toml|title = ": 6, "assets/js/app.js|long: 'VDI Young Engineers Hamburg'": 4};
+const ZEILEN = {"layouts/partials/fuss.html|fuss-marke": 7, "assets/css/ergaenzungen.css|.fuss-marke{grid-column": 95, "assets/css/ergaenzungen.css|.site-in{padding-block:14px}": 290, "static/favicon.svg|<path": 1, "assets/css/ergaenzungen.css|.botschaft::before": 327, "assets/css/ergaenzungen.css|.botschaft{--m:24px": 326, "layouts/index.html|class=\"botschaft\"": 13, "content/_index.md|ueberschrift:": 4, "assets/css/ergaenzungen.css|@media (min-width:961px){": 315, "assets/css/seite.css|--cta:#FE5A00": 18, "assets/css/seite.css|--accent-hover:#002B73": 13, "assets/css/seite.css|.btn.primary:hover": 174, "assets/css/ergaenzungen.css|.fuss-copy{": 105, "assets/css/seite.css|--map-land:": 237, "assets/css/ergaenzungen.css|.dachzeile{margin:0": 299, "assets/css/seite.css|.nc-kicker{": 262, "assets/css/ergaenzungen.css|(min-width:1100px){.botschaft{--m:40px}": 332, "assets/css/ergaenzungen.css|.sec-h,.strip-h{font-size": 201, "assets/css/ergaenzungen.css|b,strong{font-weight:700}": 203, "assets/css/schriften.css|NunitoSans-Bold": 5, "assets/css/ergaenzungen.css|@media (min-width:861px){.sec-lede": 342, "assets/css/seite.css|.hero .lede": 254, "assets/css/seite.css|--f-display:": 36, "assets/css/seite.css|.mapbox figcaption": 293, "assets/css/seite.css|.shot figcaption": 415, "assets/css/ergaenzungen.css|.cway-haupt .clabel": 31, "assets/css/seite.css|.step-link{": 345, "assets/css/ergaenzungen.css|.fuss-spalte a{": 102, "assets/css/seite.css|.btn.primary{": 173, "assets/css/seite.css|.btn.blue{": 256, "assets/css/seite.css|.badge{": 105, "assets/css/ergaenzungen.css|.prose ul>li::before": 337, "content/_index.md|einleitung:": 5, "data/angebote.yaml|Ingenieurinnen, Ingenieure": 12, "assets/js/app.js|<dt>Ausrichtung</dt>": 148, "layouts/index.html|Ausrichtung filtern": 92, "hugo.toml|title = ": 6, "assets/js/app.js|long: 'VDI Young Engineers Hamburg'": 4, "layouts/index.html|<figure class=\"hero-collage\">": 30, "content/_index.md|titelcollage:": 7, "data/stammtische.yaml|fokus:": 11, "assets/css/ergaenzungen.css|.hero-collage{display:grid": 306, "assets/css/ergaenzungen.css|.hero-collage{grid-column:9/-1": 318, "assets/css/ergaenzungen.css|.format-liste .bild-rahmen .bildrecht{": 145};
 const SCHWERE = {
   hoch:{name:"Hoch",bg:"#C92200",fg:"#FFFFFF"}, mittel:{name:"Mittel",bg:"#FE5A00",fg:"#000C19"},
   gering:{name:"Gering",bg:"#003DA4",fg:"#FFFFFF"}, hinweis:{name:"Hinweis",bg:"#686F7A",fg:"#FFFFFF"},
@@ -406,10 +406,10 @@ const PRUEF = [
     geo:s=>mit(E("botschaftText",s),"Botschaft")},
   umsetzung:[{d:"layouts/index.html",s:"class=\"botschaft\"",t:"Zeilen aus ueberschrift (mit | getrennt), letztes Wort in <span>"},{d:"content/_index.md",s:"ueberschrift:",t:"Dein|Ingenieurnetzwerk|in Hamburg"}] },
 
-{ id:"K3", kat:"Bildsprache", titel:"Hero mit Foto der 1. Bildebene, Kasten auf ruhiger Bildfläche", quellen:["s66","s67","s85","s108","s112","s113","s114","s130"],
-  regel:"Startseiten-Header gehören zur 1. Bildebene (Imageebene, primäre Bildwelt Menschen). Bilder sind authentisch, real und ungestellt. Der Botschaftenkasten steht auf dem Bild, aber nur auf einer ruhigen Fläche: Gesichter und wichtige Details bleiben frei, der Bildausschnitt ist optimal gewählt (S. 85, Beispiele und Dos & Don’ts S. 112–114).",
-  nachher:{nachweis:()=>{const k=E("botschaft")[0], b=E("heroBild")[0], u=k&&b?schnitt(k,b):null; return "Eigenes Foto vom Stammtisch im Mai 2025 (rund zwanzig Teilnehmende, Alternativtext vorhanden) als Titelbild im Ausschnitt 16:9 (mobil 4:3). Der Kasten steht oben links und überlappt nur die ruhige Wandecke des Fotos"+(u?" ("+u.w+" × "+u.h+" px, also genau 1 Modul tief)":"")+"; alle Gesichter bleiben frei. Ab 961 px stehen Einleitung und Buttons neben dem Kasten, damit sie im ersten Bildschirm bleiben.";}, geo:s=>{const k=E("botschaft",s)[0], b=E("heroBild",s)[0], u=k&&b?schnitt(k,b):null; return [...mit(E("heroBild",s),"Titelbild"), ...mit(E("botschaft",s),"Kasten"), ...(u?[{...u,label:"Überlappung "+u.h+" px = 1 Modul, nur Wandfläche"}]:[])];}},
-  umsetzung:[{d:"layouts/index.html",s:"hero-kopf",t:"<picture class=\"hero-bild\"> mit Fill 1280×720 bzw. 800×600 (WebP)"},{d:"content/_index.md",s:"titelbild:",t:"titelbild und titelbildAlt"},{d:"assets/css/ergaenzungen.css",s:".hero-kopf{grid-column",t:"12er-Raster: Kasten oben links, Bild darunter ab Spalte 4; Kasten mit margin-bottom −1 Modul"},{d:"assets/css/ergaenzungen.css",s:"@media (min-width:961px){",t:"Ab 961 px: Einleitung neben dem Kasten, Terminkarte neben dem Bild"},{d:"layouts/index.html",s:"Steht vor dem Bild",t:"Kasten im Markup vor dem Bild (mobil darüber, 1 Modul Überlappung)"}] },
+{ id:"K3", kat:"Bildsprache", titel:"Hero mit Fotos der 1. Bildebene, Kasten frei auf der Fläche", quellen:["s66","s67","s85","s108","s112","s113","s114","s130","bf24"],
+  regel:"Startseiten-Header gehören zur 1. Bildebene (Imageebene, primäre Bildwelt Menschen). Bilder sind authentisch, real und ungestellt, der Bildausschnitt ist optimal gewählt. Steht der Botschaftenkasten auf einem Bild, dann nur auf einer ruhigen Fläche, Gesichter und wichtige Details bleiben frei (S. 85, Beispiele und Dos & Don’ts S. 112–114). Das Website-Beispiel der Guideline Barrierefreiheit zeigt den Kasten frei auf der Fläche (BF S. 24).",
+  nachher:{nachweis:()=>{const n=E("heroBild").length; return "Neben dem Kasten steht eine Collage aus "+(n||3)+" eigenen Fotos: die zwei neuesten Stammtische (automatisch aus den Stammtischdaten) und das Young Professionals Wochenende in Hamburg. Alle Fotos zeigen reale Teilnehmende, ungestellt, mit Alternativtext. Der Kasten steht frei auf der Fläche wie im Website-Beispiel der Guideline Barrierefreiheit und verdeckt kein Foto. Ab 961 px steht die Collage rechts neben Kasten, Einleitung und Buttons, mobil darunter.";}, geo:s=>[...mit(E("heroBild",s),"Foto"), ...mit(E("botschaft",s),"Kasten")]},
+  umsetzung:[{d:"layouts/index.html",s:"<figure class=\"hero-collage\">",t:"Collage aus den zwei neuesten Stammtischfotos und einem festen Foto (WebP)"},{d:"content/_index.md",s:"titelcollage:",t:"Festes Foto der Collage mit Alternativtext"},{d:"data/stammtische.yaml",s:"fokus:",t:"Bildausschnitt je Stammtischfoto (object-position)"},{d:"assets/css/ergaenzungen.css",s:".hero-collage{display:grid",t:"Collage: großes Foto 4:3, darunter zwei quadratische"},{d:"assets/css/ergaenzungen.css",s:".hero-collage{grid-column:9/-1",t:"Ab 961 px: Text in Spalte 1–8, Collage in Spalte 9–12, Kasten ohne Überlappung"}] },
 
 /* Farbe */
 { id:"F1", kat:"Farbe", titel:"Orange exakt #FE5A00", quellen:["s89","s94","bf12"],
@@ -462,7 +462,7 @@ const PRUEF = [
 { id:"A1", kat:"Barrierefreiheit", titel:"Mindestschriftgröße 13 px", quellen:["bf20"],
   regel:"11 px ist nicht barrierefrei; 13 px ist die Untergrenze für Labels und Bildunterschriften (Kontrast ≥ 4,5:1).",
   nachher:{nachweis:()=>`Kleinste Schrift ${Math.min(...BF().texte.map(x=>x.groesse))} px.`, geo:()=>[]},
-  umsetzung:[{d:"assets/css/seite.css",s:".mapbox figcaption",t:"Bildunterschriften und Labels mindestens 13 px"},{d:"assets/css/ergaenzungen.css",s:".format-liste .bildrecht{",t:"Bildrechte unter statt auf kleinen Vorschaubildern"}] },
+  umsetzung:[{d:"assets/css/seite.css",s:".mapbox figcaption",t:"Bildunterschriften und Labels mindestens 13 px"},{d:"assets/css/ergaenzungen.css",s:".format-liste .bild-rahmen .bildrecht{",t:"Bildrechte in 13 px, unter statt auf kleinen Vorschaubildern"}] },
 
 { id:"A2", kat:"Barrierefreiheit", titel:"Kontrast ≥ 4,5:1, Großtext ≥ 3:1", quellen:["bf20"],
   regel:"Normaler Text braucht mindestens 4,5:1, Großtext (19 px fett bzw. 24 px) mindestens 3:1. Bei Text auf Verläufen zählt der schlechteste Fall.",
@@ -576,8 +576,11 @@ const quelleKnopf = q=>`<button class="quelle" data-seite="${q}"><img src="${REF
 const chip = st=>`<span class="chip" style="background:${SCHWERE[st].bg};color:${SCHWERE[st].fg}">${SCHWERE[st].name}</span>`;
 /* Texte eines Stands auswerten, unabhängig von der gewählten Ansicht */
 const imStand = (s,v)=>{ const alt=stand; stand=s; try{ return wert(v); } finally{ stand=alt; } };
+/* Offene Funde der automatischen Prüfregeln in beiden Ansichten */
+const offeneFunde = ()=>["desktop","mobil"].reduce((a,v)=>a+REGELN.reduce((b,r)=>b+r.f(DATEN[stand][v].bf,v).length,0),0);
 function ergebnisKopf(){
-  const n=PRUEF.length;
+  const n=PRUEF.length, o=offeneFunde();
+  if(o) return `<div class="ergebnis"><b class="gross">${o}</b><p><b>offene Funde der Prüfregeln.</b> Details unter Prüfregeln.</p></div>`;
   return `<div class="ergebnis"><b class="gross">${n}/${n}</b><p><b>Prüfpunkte erfüllt.</b> Keine Abweichung in Hoch, Mittel, Gering oder Hinweis.</p></div>`;
 }
 function zeigePruef(){
@@ -681,7 +684,7 @@ function waehle(id, ausListe){
 /* ---------- Steuerung ---------- */
 function stoerer(){
   const el=document.getElementById("stoerer");
-  el.innerHTML=`<b>0</b><span>offene<br>Abweichungen</span>`; el.setAttribute("aria-label","0 offene Abweichungen");
+  const o=offeneFunde(); el.innerHTML=`<b>${o}</b><span>offene<br>Abweichungen</span>`; el.setAttribute("aria-label",o+" offene Abweichungen");
 }
 function bilanz(){
   const el=document.getElementById("bilanz"); el.innerHTML="";
@@ -772,10 +775,11 @@ function bericht(){
     <p class="skyline dk-dach">Markenaudit · ${esc(standtext)}</p>
     <h1>Startseite gegen VDI-Markenhandbuch und Guideline Barrierefreiheit</h1>
     <p class="dk-unter">Prüfung der Startseite der Live-Website gegen das VDI-Markenhandbuch (Stand 28.09.2026), die Logoanwendung (Stand 02.10.2024) und die Guideline Marke &amp; Barrierefreiheit (Stand 25.07.2025).</p>
-    <div class="dk-stoerer" role="img" aria-label="0 offene Abweichungen"><b>0</b><span>offene<br>Abweichungen</span></div>
+    <div class="dk-stoerer" role="img" aria-label="${offeneFunde()} offene Abweichungen"><b>${offeneFunde()}</b><span>offene<br>Abweichungen</span></div>
     <div class="dk-ergebnis">
-      <div class="dk-zahl"><b>${n}/${n}</b><span>Prüfpunkte erfüllt</span></div>
-      <p>Jeder Prüfpunkt ist erfüllt. Es gibt keine Abweichung in Hoch, Mittel, Gering oder Hinweis.</p>
+      ${offeneFunde()?`<div class="dk-zahl"><b>${offeneFunde()}</b><span>offene Funde</span></div>
+      <p>Die Prüfregeln melden offene Funde. Details unter Prüfregeln.</p>`:`<div class="dk-zahl"><b>${n}/${n}</b><span>Prüfpunkte erfüllt</span></div>
+      <p>Jeder Prüfpunkt ist erfüllt. Es gibt keine Abweichung in Hoch, Mittel, Gering oder Hinweis.</p>`}
     </div>
     <div class="dk-bilder">${fig(erster("desktop",900),"Desktop 1440 px, erster Bildschirm")}${fig(erster("mobil",844),"Mobil 390 px")}</div>
     <table class="eckdaten"><tbody>
