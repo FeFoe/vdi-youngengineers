@@ -1,6 +1,6 @@
 ---
 title: Alle Termine
-description: Kommende Termine von VDI Hamburger Bezirksverein e. V. – Young Engineers und ausgewählte Veranstaltungen des VDI in und um Hamburg.
+description: Kommende Termine der VDI Young Engineers im Hamburger Bezirksverein e. V. und ausgewählte Veranstaltungen des VDI in und um Hamburg.
 ---
 
 Unsere Termine und ausgewählte Veranstaltungen des VDI in und um Hamburg als einfache Liste. Die Anmeldung läuft über die jeweilige Seite auf vdi.de.

@@ -1,6 +1,6 @@
 ---
 title: Impressum
-description: Anbieterkennzeichnung der Website von VDI Hamburger Bezirksverein e. V. – Young Engineers.
+description: Anbieterkennzeichnung der Website der VDI Young Engineers im Hamburger Bezirksverein e. V.
 ---
 
 ## Angaben gemäß § 5 DDG

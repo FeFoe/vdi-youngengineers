@@ -1,9 +1,9 @@
 const TZ = 'Europe/Berlin';
 
 const GROUPS = {
-  ye:    { label: 'Hamburg · YE',        long: 'VDI Hamburg – Young Engineers',             c: 'var(--g-ye)' },
+  ye:    { label: 'Hamburg · YE',        long: 'VDI Young Engineers Hamburg',               c: 'var(--g-ye)' },
   yenet: { label: 'YE-Netzwerk',         long: 'Young Engineers bundesweit & im Norden', c: 'var(--g-yenet)' },
-  hh:    { label: 'VDI Hamburg',         long: 'VDI Hamburg & Arbeitskreise',          c: 'var(--g-hh)' },
+  hh:    { label: 'Bezirksverein',       long: 'Bezirksverein & Arbeitskreise',        c: 'var(--g-hh)' },
   vdi:   { label: 'VDI-Webinare',        long: 'VDI-Webinare & Coaching',              c: 'var(--g-vdi)' },
   nord:  { label: 'Weitere BVs',         long: 'Weitere Bezirksvereine',               c: 'var(--g-nord)' }
 };
@@ -144,8 +144,8 @@ function sfHtml(e){
   return '<dl class="sf">'+
     '<div><dt>Datum</dt><dd>'+esc(dateLabel(e))+'</dd></div>'+
     '<div><dt>Zeit</dt><dd>'+esc(timeLabel(e))+'</dd></div>'+
-    '<div class="wide"><dt>Ort</dt><dd>'+esc(e.place)+(e.address?'<br><span style="font-weight:500;color:var(--muted)">'+esc(e.address)+'</span>':'')+'</dd></div>'+
-    '<div class="wide sf-org"><dt>Veranstalter</dt><dd>'+esc(e.org)+'</dd></div>'+
+    '<div class="wide"><dt>Ort</dt><dd>'+esc(e.place)+(e.address?'<br><span style="font-weight:400;color:var(--muted)">'+esc(e.address)+'</span>':'')+'</dd></div>'+
+    '<div class="wide sf-org"><dt>Ausrichtung</dt><dd>'+esc(e.org)+'</dd></div>'+
     (e.ak&&e.ak.length ? '<div class="wide sf-ak"><dt>'+(e.akArt==='ak'?'Arbeitskreis':'Passt zu')+'</dt><dd>'+esc(e.ak.map(akName).join(', '))+(e.akVon?'<br><span>'+esc(e.akVon)+'</span>':'')+(e.akArt==='thema'?'<br><span>Zuordnung nach Stichworten</span>':'')+'</dd></div>' : '')+
     '<div class="wide'+(reg(e).open&&!reg(e).deadline&&!e.spots?' sf-reg-plain':'')+'"><dt>Anmeldung</dt><dd class="reg-'+(reg(e).open?'open':'closed')+'">'+esc(reg(e).text)+(e.spots&&reg(e).open?'<br><span>'+esc(e.spots)+'</span>':'')+'</dd></div>'+
   '</dl>';
@@ -177,7 +177,7 @@ function icsText(e){
   const when = e.allday
     ? ['DTSTART;VALUE=DATE:'+day(e.start), 'DTEND;VALUE=DATE:'+fYMD.format(new Date(endDate(e).getTime()+86400e3)).replace(/-/g,'')]
     : ['DTSTART:'+utc(startDate(e)), 'DTEND:'+utc(endDate(e))];
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//VDI Hamburg Young Engineers//Termine//DE','BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//VDI Young Engineers Hamburg//Termine//DE','BEGIN:VEVENT',
     'UID:'+e.id+'@'+location.hostname, 'DTSTAMP:'+utc(new Date()), ...when,
     'SUMMARY:'+x(e.title), 'LOCATION:'+x([e.place,e.address].filter(Boolean).join(', ')),
     'DESCRIPTION:'+x(e.teaser+'\n\n'+e.url), 'URL:'+e.url, 'END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';

@@ -22,7 +22,7 @@
   {{- $e := dict
       "id" .File.ContentBaseName "title" .Title "start" $start "end" $end "allday" $allday
       "group" ($p.group | default "ye") "mode" ($p.mode | default "hh") "icon" ($p.icon | default "stammtisch")
-      "place" ($p.place | default "") "address" ($p.address | default "") "org" ($p.org | default "VDI Hamburg – Young Engineers")
+      "place" ($p.place | default "") "address" ($p.address | default "") "org" ($p.org | default "VDI Young Engineers Hamburg")
       "teaser" ($p.teaser | default .Summary | plainify) "desc" $desc "tags" ($p.tags | default slice)
       "url" ($p.url | default .Permalink) "tipp" ($p.tipp | default false)
   -}}
@@ -66,7 +66,7 @@
           "start" ((time.AsTime (printf "%sT%s:00" $ymd $regel.beginn) "Europe/Berlin").Format $fmt)
           "end" ((time.AsTime (printf "%sT%s:00" $ymd $regel.ende) "Europe/Berlin").Format $fmt)
           "group" "ye" "mode" "hh" "icon" "stammtisch" "geplant" true "noreg" true
-          "place" "Ort folgt" "address" "Hamburg" "org" "VDI Hamburg – Young Engineers"
+          "place" "Ort folgt" "address" "Hamburg" "org" "VDI Young Engineers Hamburg"
           "teaser" $regel.teaser "desc" (slice $regel.teaser) "tags" (slice "Erster Drink frei")
           "url" hugo.Data.kontakt.vdiSeite) -}}
     {{- end -}}

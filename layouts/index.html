@@ -3,15 +3,25 @@
 {{- $neu := `<span class="sr-only"> (öffnet neues Fenster)</span>` | safeHTML -}}
 <section class="hero" id="start" aria-labelledby="start-h">
   <div class="wrap hero-in">
-    <div class="hero-txt">
-      <p class="dachzeile">VDI Young Engineers · Hamburger Bezirksverein e. V.</p>
-      {{- /* Botschaftenkasten (Brand Hub): weiße Schrift auf VDI-Blau, letztes Wort in VDI-Hellblau, max. 50 Zeichen,
-             Signet oben rechts versetzt, weder im Anschnitt noch oben anstoßend */ -}}
-      {{- $titel := .Params.ueberschrift | default "Dein Ingenieurnetzwerk in Hamburg" -}}
-      {{- $worte := split $titel " " -}}
+    <p class="dachzeile">VDI Young Engineers · Hamburger Bezirksverein e. V.</p>
+    <div class="hero-kopf">
+      {{- /* Titelbild (1. Bildebene, primäre Bildwelt Menschen): authentisches Foto eines eigenen Stammtischs */ -}}
+      {{- with resources.Get (printf "fotos/%s" (.Params.titelbild | default "202505.jpg")) }}
+      {{- $gross := .Fill "1280x720 webp q78 Center" }}{{ $klein := .Fill "800x600 webp q76 Center" }}
+      <picture class="hero-bild">
+        <source media="(max-width:860px)" srcset="{{ $klein.RelPermalink }}" width="{{ $klein.Width }}" height="{{ $klein.Height }}">
+        <img src="{{ $gross.RelPermalink }}" width="{{ $gross.Width }}" height="{{ $gross.Height }}" alt="{{ $.Params.titelbildAlt }}" fetchpriority="high" decoding="async">
+      </picture>
+      {{- end }}
+      {{- /* Botschaftenkasten: weiße Schrift auf VDI-Blau, letztes Wort in VDI-Hellblau, höchstens 50 Zeichen.
+             Zeilen werden in ueberschrift mit „|“ getrennt, damit der Kasten im Modulraster bleibt. */ -}}
+      {{- $zeilen := split (.Params.ueberschrift | default "Dein|Ingenieurnetzwerk|in Hamburg") "|" -}}
+      {{- $worte := split (index $zeilen (sub (len $zeilen) 1)) " " -}}
       <div class="botschaft">
-        <h1 id="start-h">{{ delimit (first (sub (len $worte) 1) $worte) " " }} <span>{{ index $worte (sub (len $worte) 1) }}</span></h1>
+        <h1 id="start-h">{{ range first (sub (len $zeilen) 1) $zeilen }}{{ . }}<br>{{ end }}{{ with first (sub (len $worte) 1) $worte }}{{ delimit . " " }} {{ end }}<span>{{ index $worte (sub (len $worte) 1) }}</span></h1>
       </div>
+    </div>
+    <div class="hero-txt">
       <p class="lede">{{ .Params.einleitung }}</p>
       <div class="hero-cta">
         <a class="btn blue" href="#kontakt" data-wa="community" aria-haspopup="dialog"><span id="wa-ico"></span>WhatsApp-Community beitreten</a>
@@ -80,12 +90,12 @@
         <button class="tab" role="tab" id="tab-gemerkt" aria-controls="view-gemerkt" data-tab="gemerkt">Gemerkt <span class="count" id="cnt-saved">0</span></button>
       </div>
       <div class="filters" id="filters">
-        <div class="fgroup" role="group" aria-label="Veranstalter filtern">
+        <div class="fgroup" role="group" aria-label="Ausrichtung filtern">
           <span class="flabel" aria-hidden="true">Von</span>
           <button class="chip" data-f="group" data-v="all">Alle</button>
           <button class="chip" data-f="group" data-v="ye" style="--c:var(--g-ye)"><span class="dot"></span>Hamburg · YE</button>
           <button class="chip" data-f="group" data-v="yenet" style="--c:var(--g-yenet)"><span class="dot"></span>YE-Netzwerk</button>
-          <button class="chip" data-f="group" data-v="hh" style="--c:var(--g-hh)"><span class="dot"></span>VDI Hamburg &amp; Arbeitskreise</button>
+          <button class="chip" data-f="group" data-v="hh" style="--c:var(--g-hh)"><span class="dot"></span>Bezirksverein &amp; Arbeitskreise</button>
           <button class="chip" data-f="group" data-v="nord" style="--c:var(--g-nord)"><span class="dot"></span>Weitere Bezirksvereine</button>
         </div>
         <div class="frange">
@@ -295,7 +305,7 @@
   <div class="wrap">
     <div class="sec-head"><div>
       <h2 class="sec-h" id="kontakt-h">Fragen? Schreib uns.</h2>
-      <p class="sec-lede">Das Leitungsteam von VDI Hamburg – Young Engineers.</p>
+      <p class="sec-lede">Das Leitungsteam der VDI Young Engineers Hamburg.</p>
     </div></div>
     <div class="contact">
       <div class="people">
@@ -307,7 +317,7 @@
       <div class="cways">
         <div class="cway cway-haupt"><span class="clabel">Am schnellsten</span><span class="cval">Schreib uns auf WhatsApp</span><a class="btn blue" href="#c-mail" data-wa="chat" aria-haspopup="dialog">WhatsApp-Chat öffnen</a></div>
         <div class="cway"><span class="clabel">E-Mail</span><a class="cval" id="c-mail" href="mailto:{{ $k.email }}">{{ $k.email }}</a><button class="btn sm" id="copy-mail" type="button">Kopieren</button></div>
-        <div class="cway"><span class="clabel">Auf vdi.de</span><span class="cval">VDI Hamburg – Young Engineers</span><a class="btn sm" href="{{ $k.vdiSeite }}" target="_blank" rel="noopener">Seite öffnen{{ $neu }}</a></div>
+        <div class="cway"><span class="clabel">Auf vdi.de</span><span class="cval">VDI Young Engineers Hamburg</span><a class="btn sm" href="{{ $k.vdiSeite }}" target="_blank" rel="noopener">Seite öffnen{{ $neu }}</a></div>
       </div>
     </div>
   </div>

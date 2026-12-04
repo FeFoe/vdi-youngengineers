@@ -3,7 +3,7 @@
 baseURL = "https://young-engineers.vdi-hh.de/"
 locale = "de-DE"
 defaultContentLanguage = "de"
-title = "VDI Hamburger Bezirksverein e. V. – Young Engineers"
+title = "VDI Young Engineers · Hamburger Bezirksverein e. V."
 timeZone = "Europe/Berlin"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
@@ -36,7 +36,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     quality = 78
 
 [params]
-  beschreibung = "Das Ingenieurnetzwerk für Studierende und Berufseinsteiger*innen in Hamburg: Stammtische, Exkursionen und Vorträge von VDI Hamburger Bezirksverein e. V. – Young Engineers."
+  beschreibung = "Das Ingenieurnetzwerk für Studierende und Berufseinsteigende in Hamburg: Stammtische, Exkursionen und Vorträge der VDI Young Engineers im Hamburger Bezirksverein e. V."
   traeger = "VDI Hamburger Bezirksverein e. V."
   # Vorschaubild für WhatsApp, LinkedIn, Instagram & Co. (wird automatisch auf 1200 × 630 px zugeschnitten)
   teilenBild = "teilen/vorschau.png"

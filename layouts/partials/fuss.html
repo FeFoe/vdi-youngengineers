@@ -3,9 +3,12 @@
 {{- $start := cond .IsHome "" ("/" | relURL) -}}
 <footer class="fuss">
   <div class="wrap fuss-in">
+    {{- /* Logo frei stehend in eigener Zeile; Namen stehen auf der Textebene (Markenhandbuch S. 49) */}}
     <div class="fuss-marke">
       <a class="fuss-logo" href="{{ "/" | relURL }}" aria-label="Zur Startseite"><svg viewBox="0 0 235.276 146.835" role="img" aria-label="VDI"><use href="#vdi-logo"/></svg></a>
-      <p class="fuss-name">Hamburger Bezirksverein e. V.<b>VDI Young Engineers</b></p>
+    </div>
+    <div class="fuss-spalte fuss-ueber">
+      <h2 id="fuss-ueber">VDI Young Engineers</h2>
       <p class="fuss-text">Das Netzwerk für Studierende und junge Berufstätige im {{ $v.name }}</p>
     </div>
     <nav class="fuss-spalte" aria-labelledby="fuss-kontakt">
