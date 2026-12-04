@@ -299,20 +299,34 @@ html{overflow-x:clip}
 .dachzeile{margin:0;font-family:var(--f-body);font-weight:800;font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
 
 /* Hero: Hauptseiten-Header der 1. Bildebene mit Foto der primären Bildwelt Menschen (Markenhandbuch S. 66–68),
-   Botschaftenkasten links über dem Bild wie auf vdi.de (S. 36), darunter Einleitung und nächster Termin */
+   Botschaftenkasten oben links auf der Bildecke wie auf vdi.de (S. 36), darunter Einleitung und nächster Termin */
 .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 40px;align-items:start;padding-block:32px 48px}
 .hero-in>.dachzeile{grid-column:1/-1}
-.hero-kopf{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
-.hero-bild{grid-column:5/-1;grid-row:1;margin:0}
+/* Kasten oben links, Bild darunter ab Spalte 4: Der Kasten überlappt nur die ruhige Wandecke des Fotos (1 Modul),
+   Gesichter bleiben frei (MH S. 85 Bildausschnitt, S. 112–114 Botschaftenkasten auf dem Bild) */
+.hero-kopf{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.hero-bild{grid-column:4/-1;grid-row:2;margin:0}
 .hero-bild img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg)}
-.hero-kopf .botschaft{grid-column:1/-1;grid-row:1;justify-self:start;z-index:1}
+.hero-kopf .botschaft{grid-column:1/-1;grid-row:1;justify-self:start;z-index:1;margin-bottom:calc(var(--m) * -1)}
 @media (max-width:860px){
   .hero-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px 34px}
   .hero-kopf{display:flex;flex-direction:column;align-items:flex-start}
   .hero-bild{align-self:stretch}
   .hero-bild img{aspect-ratio:4/3}
-  .hero-kopf .botschaft{margin-top:calc(var(--m) * -2)}
 }
+/* Ab 961 px: Einleitung und Buttons rechts neben dem Kasten, darunter Terminkarte und Titelbild,
+   damit die Handlungsaufforderungen im ersten Bildschirm bleiben (Karte beginnt 1 Modul + 24 px unter dem Bildanfang) */
+@media (min-width:961px){
+  .hero-in{grid-template-columns:repeat(12,minmax(0,1fr));gap:0}
+  .hero-kopf{display:contents}
+  .hero-kopf .botschaft{grid-column:1/8;grid-row:2;align-self:end}
+  .hero-txt{grid-column:8/-1;grid-row:2;align-self:end;padding:0 0 24px 24px}
+  .hero-txt .lede{margin-top:0}
+  .hero-bild{grid-column:5/-1;grid-row:3}
+  .nextcard{grid-column:1/5;grid-row:3;align-self:start;margin:56px 24px 0 0}
+  .hero-in>.dachzeile{margin-bottom:28px}
+}
+@media (min-width:1100px){.nextcard{margin-top:64px}}
 
 /* Botschaftenkasten (Markenhandbuch S. 107–111, Guideline S. 24) im Raster des VDI-Moduls m:
    Signet 3 × 3 m (Richtwert S. 110), ragt 1 m über Ober- und rechte Kante, Schenkel 1 m ohne optischen Ausgleich (S. 108);

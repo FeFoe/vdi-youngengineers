@@ -5,6 +5,15 @@
   <div class="wrap hero-in">
     <p class="dachzeile">VDI Young Engineers · Hamburger Bezirksverein e. V.</p>
     <div class="hero-kopf">
+      {{- /* Botschaftenkasten: weiße Schrift auf VDI-Blau, letztes Wort in VDI-Hellblau, höchstens 50 Zeichen.
+             Zeilen werden in ueberschrift mit „|“ getrennt, damit der Kasten im Modulraster bleibt.
+             Steht vor dem Bild: Er liegt oben links auf der ruhigen Wandfläche und überlappt das Bild
+             um genau 1 Modul, damit kein Gesicht verdeckt wird (MH S. 85, S. 112–114). */ -}}
+      {{- $zeilen := split (.Params.ueberschrift | default "Dein|Ingenieurnetzwerk|in Hamburg") "|" -}}
+      {{- $worte := split (index $zeilen (sub (len $zeilen) 1)) " " -}}
+      <div class="botschaft">
+        <h1 id="start-h">{{ range first (sub (len $zeilen) 1) $zeilen }}{{ . }}<br>{{ end }}{{ with first (sub (len $worte) 1) $worte }}{{ delimit . " " }} {{ end }}<span>{{ index $worte (sub (len $worte) 1) }}</span></h1>
+      </div>
       {{- /* Titelbild (1. Bildebene, primäre Bildwelt Menschen): authentisches Foto eines eigenen Stammtischs */ -}}
       {{- with resources.Get (printf "fotos/%s" (.Params.titelbild | default "202505.jpg")) }}
       {{- $gross := .Fill "1280x720 webp q78 Center" }}{{ $klein := .Fill "800x600 webp q76 Center" }}
@@ -13,13 +22,6 @@
         <img src="{{ $gross.RelPermalink }}" width="{{ $gross.Width }}" height="{{ $gross.Height }}" alt="{{ $.Params.titelbildAlt }}" fetchpriority="high" decoding="async">
       </picture>
       {{- end }}
-      {{- /* Botschaftenkasten: weiße Schrift auf VDI-Blau, letztes Wort in VDI-Hellblau, höchstens 50 Zeichen.
-             Zeilen werden in ueberschrift mit „|“ getrennt, damit der Kasten im Modulraster bleibt. */ -}}
-      {{- $zeilen := split (.Params.ueberschrift | default "Dein|Ingenieurnetzwerk|in Hamburg") "|" -}}
-      {{- $worte := split (index $zeilen (sub (len $zeilen) 1)) " " -}}
-      <div class="botschaft">
-        <h1 id="start-h">{{ range first (sub (len $zeilen) 1) $zeilen }}{{ . }}<br>{{ end }}{{ with first (sub (len $worte) 1) $worte }}{{ delimit . " " }} {{ end }}<span>{{ index $worte (sub (len $worte) 1) }}</span></h1>
-      </div>
     </div>
     <div class="hero-txt">
       <p class="lede">{{ .Params.einleitung }}</p>

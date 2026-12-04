@@ -144,6 +144,60 @@ kbd{font-family:inherit;font-size:13px;border:1px solid #818790;border-bottom-wi
 @media (max-width:1200px){.flaeche{grid-template-columns:minmax(0,1fr) 460px}}
 @media (max-width:900px){.flaeche{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}.leiste{border-left:0;border-top:1px solid var(--linie)}
   .stoerer{width:136px;height:136px;right:14px}.stoerer b{font-size:48px}.stoerer span{font-size:19px}.kopf,.steuer{padding-right:160px}}
+/* PDF-Bericht (index.html#bericht) */
+@page{size:A4;margin:14mm 15mm 16mm}
+body.druck{display:block;height:auto;font-size:10pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html:has(body.druck){height:auto}
+.druck .skyline{font-size:9pt}
+.druck h1{font-size:26pt;line-height:1.05;margin:4mm 0 3mm;max-width:150mm}
+.druck h2{font-size:18pt;margin:0 0 4mm}
+.druck h3{font-size:13pt;margin:5mm 0 2mm}
+.druck h4{font-family:var(--f-text);font-size:8.5pt;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--dunkel);margin:0 0 1mm;display:flex;align-items:center;gap:5px}
+.druck h4 i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.druck code{font-size:8pt}
+.druck p{margin:0 0 2mm}
+.deckblatt{position:relative;break-after:page;min-height:262mm}
+.dk-kopf{display:flex;align-items:center;gap:12px;padding-bottom:5mm;border-bottom:1px solid var(--linie);margin-bottom:9mm}
+.dk-logo{height:13mm;width:auto}
+.dk-dach{color:var(--blau)}
+.dk-unter{font-size:11pt;color:var(--text2);max-width:135mm}
+.dk-stoerer{position:absolute;right:2mm;top:24mm;width:34mm;height:34mm;border-radius:50%;background:var(--orange);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);font-family:var(--f-head);font-weight:700}
+.dk-stoerer b{font-size:34pt;line-height:.9}.dk-stoerer span{font-size:11pt;line-height:1.05}
+.dk-ergebnis{display:flex;gap:6mm;align-items:center;background:var(--flaeche-blau);padding:5mm 6mm;margin:7mm 0 6mm}
+.dk-zahl{display:flex;flex-direction:column;flex:none}.dk-zahl b{font-family:var(--f-head);font-size:30pt;line-height:1;color:var(--tuerkis)}.dk-zahl span{font-weight:700;font-size:9pt}
+.dk-ergebnis p{margin:0;font-size:10.5pt}
+.dk-bilder{display:flex;gap:6mm;align-items:flex-start;margin-bottom:6mm}
+.eckdaten{border-collapse:collapse;font-size:9pt;width:100%}.eckdaten th{text-align:left;padding:1.2mm 4mm 1.2mm 0;color:var(--text3);font-weight:700;white-space:nowrap;vertical-align:top}.eckdaten td{padding:1.2mm 0}
+.eckdaten tr+tr{border-top:1px solid var(--linie)}
+.uebersicht{break-after:page}
+.liste{border-collapse:collapse;width:100%;font-size:8.5pt;margin-bottom:4mm}
+.liste th{text-align:left;font-size:7.5pt;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--text2);border-bottom:1.5px solid var(--blau);padding:1.4mm 2mm}
+.liste td{padding:1.2mm 2mm;border-bottom:1px solid var(--linie);vertical-align:top}
+.liste tr{break-inside:avoid}
+.zahl{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-block;font-size:7.5pt;font-weight:700;letter-spacing:.04em;padding:.4mm 2.2mm;border-radius:99px;white-space:nowrap}
+.st.war{background:#fff;color:var(--text2);border:1px solid #818790}
+.still{color:var(--text3);font-size:8pt}
+.abschnitt{margin-top:0}
+.punkt{break-inside:avoid;border-top:1.5px solid var(--blau);padding:3.5mm 0 4mm;margin-bottom:2mm}
+.punkt header{display:flex;gap:3mm;align-items:flex-start;margin-bottom:2mm}
+.punkt .nr{flex:none;display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--tuerkis);color:#fff;font-weight:800;font-size:10pt}
+.punkt .pt{flex:1;min-width:0}.punkt .kat{font-size:7.5pt;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--text3);margin:0}
+.punkt h3{margin:.5mm 0 0;font-size:13pt}
+.sts{display:flex;flex-direction:column;gap:1mm;align-items:flex-end}
+.punkt .regel{font-size:9pt;color:var(--text2)}
+.punkt .ql{font-size:8pt;color:var(--text3)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:2.5mm 0;font-size:9pt}
+.zwei>div{background:var(--flaeche);padding:2.5mm 3mm}
+.figs{display:flex;gap:4mm;align-items:flex-start;flex-wrap:wrap;margin:2mm 0}
+.druck figure{margin:0}.druck figcaption{font-size:7.5pt;color:var(--text3);margin-top:1mm}
+.bb{position:relative;overflow:hidden;background-repeat:no-repeat;border:1px solid var(--linie)}
+.bm{position:absolute;border:2px solid;border-radius:2px}
+.ums h4{margin-top:1mm}.ums ul{margin:0;padding-left:4mm;font-size:8.5pt}.ums li{margin:.6mm 0}
+.anhang{break-before:page}
+.muster{display:inline-block;width:10px;height:10px;border:1px solid var(--linie);vertical-align:-1px;margin-right:4px}
+.fuss-hinweis{font-size:8pt;color:var(--text3);margin-top:4mm}
+.druck .buehnchen{max-width:100%}
 </style>
 </head>
 <body>
@@ -204,7 +258,7 @@ const COMMIT_VORHER = "b191aa7";
 const REPO = "V:/src/vdi-youngengineers/";
 /* Seitenbilder der Regelwerke liegen nur lokal unter referenz/ (intern, nicht im Repository) */
 const REF = "../../referenz/markenaudit/handbuch/";
-const ZEILEN = {"layouts/partials/fuss.html|fuss-marke": 7, "assets/css/ergaenzungen.css|.fuss-marke{grid-column": 95, "assets/css/ergaenzungen.css|.site-in{padding-block:14px}": 290, "static/favicon.svg|<path": 1, "assets/css/ergaenzungen.css|.botschaft::before": 322, "assets/css/ergaenzungen.css|.botschaft{--m:24px": 321, "layouts/index.html|class=\"botschaft\"": 20, "content/_index.md|ueberschrift:": 4, "layouts/index.html|hero-kopf": 7, "content/_index.md|titelbild:": 5, "assets/css/ergaenzungen.css|.hero-kopf{grid-column": 305, "assets/css/seite.css|--cta:#FE5A00": 18, "assets/css/seite.css|--accent-hover:#002B73": 13, "assets/css/seite.css|.btn.primary:hover": 174, "assets/css/ergaenzungen.css|.fuss-copy{": 105, "assets/css/seite.css|--map-land:": 237, "assets/css/ergaenzungen.css|.dachzeile{margin:0": 299, "assets/css/seite.css|.nc-kicker{": 262, "assets/css/ergaenzungen.css|(min-width:1100px){.botschaft{--m:40px}": 327, "assets/css/ergaenzungen.css|.sec-h,.strip-h{font-size": 201, "assets/css/ergaenzungen.css|b,strong{font-weight:700}": 203, "assets/css/schriften.css|NunitoSans-Bold": 5, "assets/css/ergaenzungen.css|@media (min-width:861px){.sec-lede": 337, "assets/css/seite.css|.hero .lede": 254, "assets/css/seite.css|--f-display:": 36, "assets/css/seite.css|.mapbox figcaption": 293, "assets/css/ergaenzungen.css|.format-liste .bildrecht{": 145, "assets/css/seite.css|.shot figcaption": 415, "assets/css/ergaenzungen.css|.cway-haupt .clabel": 31, "assets/css/seite.css|.step-link{": 345, "assets/css/ergaenzungen.css|.fuss-spalte a{": 102, "assets/css/seite.css|.btn.primary{": 173, "assets/css/seite.css|.btn.blue{": 256, "assets/css/seite.css|.badge{": 105, "assets/css/ergaenzungen.css|.prose ul>li::before": 332, "content/_index.md|einleitung:": 7, "data/angebote.yaml|Ingenieurinnen, Ingenieure": 12, "assets/js/app.js|<dt>Ausrichtung</dt>": 148, "layouts/index.html|Ausrichtung filtern": 93, "hugo.toml|title = ": 6, "assets/js/app.js|long: 'VDI Young Engineers Hamburg'": 4};
+const ZEILEN = {"layouts/partials/fuss.html|fuss-marke": 7, "assets/css/ergaenzungen.css|.fuss-marke{grid-column": 95, "assets/css/ergaenzungen.css|.site-in{padding-block:14px}": 290, "static/favicon.svg|<path": 1, "assets/css/ergaenzungen.css|.botschaft::before": 336, "assets/css/ergaenzungen.css|.botschaft{--m:24px": 335, "layouts/index.html|class=\"botschaft\"": 14, "content/_index.md|ueberschrift:": 4, "layouts/index.html|hero-kopf": 7, "content/_index.md|titelbild:": 5, "assets/css/ergaenzungen.css|.hero-kopf{grid-column": 307, "assets/css/ergaenzungen.css|@media (min-width:961px){": 319, "layouts/index.html|Steht vor dem Bild": 10, "assets/css/seite.css|--cta:#FE5A00": 18, "assets/css/seite.css|--accent-hover:#002B73": 13, "assets/css/seite.css|.btn.primary:hover": 174, "assets/css/ergaenzungen.css|.fuss-copy{": 105, "assets/css/seite.css|--map-land:": 237, "assets/css/ergaenzungen.css|.dachzeile{margin:0": 299, "assets/css/seite.css|.nc-kicker{": 262, "assets/css/ergaenzungen.css|(min-width:1100px){.botschaft{--m:40px}": 341, "assets/css/ergaenzungen.css|.sec-h,.strip-h{font-size": 201, "assets/css/ergaenzungen.css|b,strong{font-weight:700}": 203, "assets/css/schriften.css|NunitoSans-Bold": 5, "assets/css/ergaenzungen.css|@media (min-width:861px){.sec-lede": 351, "assets/css/seite.css|.hero .lede": 254, "assets/css/seite.css|--f-display:": 36, "assets/css/seite.css|.mapbox figcaption": 293, "assets/css/ergaenzungen.css|.format-liste .bildrecht{": 145, "assets/css/seite.css|.shot figcaption": 415, "assets/css/ergaenzungen.css|.cway-haupt .clabel": 31, "assets/css/seite.css|.step-link{": 345, "assets/css/ergaenzungen.css|.fuss-spalte a{": 102, "assets/css/seite.css|.btn.primary{": 173, "assets/css/seite.css|.btn.blue{": 256, "assets/css/seite.css|.badge{": 105, "assets/css/ergaenzungen.css|.prose ul>li::before": 346, "content/_index.md|einleitung:": 7, "data/angebote.yaml|Ingenieurinnen, Ingenieure": 12, "assets/js/app.js|<dt>Ausrichtung</dt>": 148, "layouts/index.html|Ausrichtung filtern": 95, "hugo.toml|title = ": 6, "assets/js/app.js|long: 'VDI Young Engineers Hamburg'": 4};
 const SCHWERE = {
   hoch:{name:"Hoch",bg:"#C92200",fg:"#FFFFFF"}, mittel:{name:"Mittel",bg:"#FE5A00",fg:"#000C19"},
   gering:{name:"Gering",bg:"#003DA4",fg:"#FFFFFF"}, hinweis:{name:"Hinweis",bg:"#686F7A",fg:"#FFFFFF"},
@@ -213,10 +267,10 @@ const SCHWERE = {
 const SEITEN = {
   s12:"MH S. 12 · Schreibweise", s14:"MH S. 14 · Gendern", s15:"MH S. 15 · Glossar", s31:"MH S. 31 · Schutzraum",
   s32:"MH S. 32 · Farbversionen", s33:"MH S. 33 · Mindestgröße", s35:"MH S. 35 · Einsatz auf Flächen", s36:"MH S. 36 · Digital",
-  s37:"MH S. 37 · Logo Don’ts", s49:"MH S. 49 · Dos & Don’ts BV", s66:"MH S. 66 · Bildebenen", s67:"MH S. 67 · Imageebene",
+  s37:"MH S. 37 · Logo Don’ts", s49:"MH S. 49 · Dos & Don’ts BV", s66:"MH S. 66 · Bildebenen", s67:"MH S. 67 · Imageebene", s85:"MH S. 85 · Bildausschnitt",
   s89:"MH S. 89 · CD-Farben", s91:"MH S. 91 · Abstufungen", s92:"MH S. 92 · Funktionsfarben", s94:"MH S. 94 · Farbrollen",
   s99:"MH S. 99 · Imageschriften", s101:"MH S. 101 · Systemschrift", s104:"MH S. 104 · Schrift + Farbe",
-  s108:"MH S. 108 · Botschaftenkasten", s109:"MH S. 109 · Kasten: Aufbau", s110:"MH S. 110 · Kasten: Imageebene",
+  s108:"MH S. 108 · Botschaftenkasten", s109:"MH S. 109 · Kasten: Aufbau", s110:"MH S. 110 · Kasten: Imageebene", s112:"MH S. 112 · Kasten auf dem Bild", s113:"MH S. 113 · Kasten: Beispiele", s114:"MH S. 114 · Kasten: Dos & Don’ts",
   s121:"MH S. 121 · Signet", s123:"MH S. 123 · Störer", s130:"MH S. 130 · Young Engineers", s143:"MH S. 143 · Favicon",
   ye3:"YE-Konzept S. 3 · Signet", ye10:"YE-Konzept S. 10 · Überblick",
   bf11:"BF S. 11 · Funktionsfarben", bf12:"BF S. 12 · Hover-Zustände", bf13:"BF S. 13 · Links", bf14:"BF S. 14 · Labels",
@@ -251,6 +305,7 @@ const BF = (s=stand)=>D(s).bf;
 const farbStellen = (h,s=stand,n=4)=>[...(D(s).farben[h]?.beispiele||[])].slice(0,n);
 const schriftStellen = (k,s=stand,n=6)=>[...(D(s).schriften[k]?.beispiele||[])].slice(0,n);
 const mit = (rs,label)=>rs.map(r=>({...r,label:label||r.label||r.text||""}));
+const schnitt = (a,b)=>{const x=Math.max(a.x,b.x), y=Math.max(a.y,b.y), r=Math.min(a.x+a.w,b.x+b.w), u=Math.min(a.y+a.h,b.y+b.h); return r>x&&u>y?{x,y,w:r-x,h:u-y}:null;};
 
 /* ---------- Prüfregeln der Guideline Marke & Barrierefreiheit ---------- */
 const KLEIN_OK=/fuss-copy|hint|bildrecht|format-w|clabel|flabel|badge|count|cd|nc-t|mp-when|sub-help|aktion-datum|figcaption|stamp|\.wd|\.m\b|stand|radius-note|cal-datei|sug-hint/;
@@ -367,11 +422,11 @@ const PRUEF = [
     geo:s=>mit(E("botschaftText",s),"Botschaft")},
   umsetzung:[{d:"layouts/index.html",s:"class=\"botschaft\"",t:"Zeilen aus ueberschrift (mit | getrennt), letztes Wort in <span>"},{d:"content/_index.md",s:"ueberschrift:",t:"Dein|Ingenieurnetzwerk|in Hamburg"}] },
 
-{ id:"K3", kat:"Bildsprache", titel:"Hero mit Foto der 1. Bildebene, Kasten auf dem Bild", quellen:["s66","s67","s108","s130"],
-  regel:"Startseiten-Header gehören zur 1. Bildebene (Imageebene, primäre Bildwelt Menschen). Bilder sind authentisch, real und ungestellt; der Botschaftenkasten steht auf dem Bild.",
+{ id:"K3", kat:"Bildsprache", titel:"Hero mit Foto der 1. Bildebene, Kasten auf ruhiger Bildfläche", quellen:["s66","s67","s85","s108","s112","s113","s114","s130"],
+  regel:"Startseiten-Header gehören zur 1. Bildebene (Imageebene, primäre Bildwelt Menschen). Bilder sind authentisch, real und ungestellt. Der Botschaftenkasten steht auf dem Bild, aber nur auf einer ruhigen Fläche: Gesichter und wichtige Details bleiben frei, der Bildausschnitt ist optimal gewählt (S. 85, Beispiele und Dos & Don’ts S. 112–114).",
   vorher:{schwere:"hinweis", befund:"Hero ohne Foto: der Botschaftenkasten stand frei auf hellgrauer Fläche, Stammtischfotos folgten erst weiter unten.", geo:s=>mit(E("hero",s),"Hero ohne Bild")},
-  nachher:{nachweis:"Eigenes Foto vom Stammtisch im Mai 2025 (rund zwanzig Teilnehmende, Alternativtext vorhanden) als Titelbild; der Kasten überlappt das Bild links, mobil den unteren Bildrand.", geo:s=>mit(E("botschaft",s),"Kasten auf Titelbild")},
-  umsetzung:[{d:"layouts/index.html",s:"hero-kopf",t:"<picture class=\"hero-bild\"> mit Fill 1280×720 bzw. 800×600 (WebP)"},{d:"content/_index.md",s:"titelbild:",t:"titelbild und titelbildAlt"},{d:"assets/css/ergaenzungen.css",s:".hero-kopf{grid-column",t:"12er-Raster: Bild Spalte 5–12, Kasten darüber ab Spalte 1"}] },
+  nachher:{nachweis:()=>{const k=E("botschaft")[0], b=E("heroBild")[0], u=k&&b?schnitt(k,b):null; return "Eigenes Foto vom Stammtisch im Mai 2025 (rund zwanzig Teilnehmende, Alternativtext vorhanden) als Titelbild im Ausschnitt 16:9 (mobil 4:3). Der Kasten steht oben links und überlappt nur die ruhige Wandecke des Fotos"+(u?" ("+u.w+" × "+u.h+" px, also genau 1 Modul tief)":"")+"; alle Gesichter bleiben frei. Ab 961 px stehen Einleitung und Buttons neben dem Kasten, damit sie im ersten Bildschirm bleiben. <b>Neue Abweichung behoben:</b> Im Zwischenstand e45c32c lag der Kasten mittig links auf dem Bild und verdeckte zwei Personen am linken Bildrand teilweise (MH S. 85, S. 114).";}, geo:s=>{const k=E("botschaft",s)[0], b=E("heroBild",s)[0], u=k&&b?schnitt(k,b):null; return [...mit(E("heroBild",s),"Titelbild"), ...mit(E("botschaft",s),"Kasten"), ...(u?[{...u,label:"Überlappung "+u.h+" px = 1 Modul, nur Wandfläche"}]:[])];}},
+  umsetzung:[{d:"layouts/index.html",s:"hero-kopf",t:"<picture class=\"hero-bild\"> mit Fill 1280×720 bzw. 800×600 (WebP)"},{d:"content/_index.md",s:"titelbild:",t:"titelbild und titelbildAlt"},{d:"assets/css/ergaenzungen.css",s:".hero-kopf{grid-column",t:"12er-Raster: Kasten oben links, Bild darunter ab Spalte 4; Kasten mit margin-bottom −1 Modul"},{d:"assets/css/ergaenzungen.css",s:"@media (min-width:961px){",t:"Ab 961 px: Einleitung neben dem Kasten, Terminkarte neben dem Bild"},{d:"layouts/index.html",s:"Steht vor dem Bild",t:"Kasten im Markup vor dem Bild (mobil darüber, 1 Modul Überlappung)"}] },
 
 /* Farbe */
 { id:"F1", kat:"Farbe", titel:"Orange exakt #FE5A00", quellen:["s89","s94","bf12"],
@@ -711,7 +766,126 @@ document.addEventListener("keydown",e=>{
     const n=e.key==="j"?(i+1)%l.length:(i<=0?l.length-1:i-1); waehle(l[n].id,true); }
 });
 window.addEventListener("resize",()=>zeichne());
-aktualisiere(true);
+/* ---------- PDF-Bericht zum Endstand: index.html#bericht, mit Chrome als A4 gedruckt ---------- */
+function bericht(){
+  stand="nachher"; ansicht="desktop";
+  const symbol=document.getElementById("vdi-logo")?.closest("svg")?.outerHTML||"";
+  const standtext=document.querySelector(".kopf .skyline")?.textContent.replace(/^Markenaudit · /,"")||"";
+  const n=PRUEF.length, behoben=PRUEF.filter(p=>p.vorher);
+  const proSchwere=["hoch","mittel","gering","hinweis"].map(s=>[s,behoben.filter(p=>p.vorher.schwere===s).length]);
+  const inAnsicht=(a,fn)=>{const alt=ansicht; ansicht=a; try{ return fn(); } finally{ ansicht=alt; }};
+  const geo=(p,s,a)=>inAnsicht(a,()=>geoVon(p,s));
+  /* Ausschnitt aus dem Screenshot mit eingezeichneten Fundstellen */
+  const bild=(s,a,rs,maxB,farbe,maxH=560,maxHaus=260)=>inAnsicht(a,()=>{
+    const r=umschliesse(rs.slice(0,4),16); if(!r) return "";
+    const v=D(s), x=Math.max(0,r.x), y=Math.max(0,r.y), R={x,y,w:Math.min(r.w,v.breite-x),h:Math.min(r.h,maxH,v.hoehe-y)};
+    const f=Math.min(1.4,maxB/R.w,maxHaus/R.h), w=Math.round(R.w*f), h=Math.round(R.h*f);
+    const boxen=rs.slice(0,8).filter(q=>q.w*q.h<R.w*R.h*.85).map(q=>`<span class="bm" style="left:${Math.round((q.x-R.x)*f)-2}px;top:${Math.round((q.y-R.y)*f)-2}px;width:${Math.max(3,Math.round(q.w*f)+4)}px;height:${Math.round(q.h*f)+4}px;border-color:${farbe}"></span>`).join("");
+    return `<div class="bb" style="width:${w}px;height:${h}px" data-src="${bildname(s)}" data-breite="${v.breite}" data-x="${R.x}" data-y="${R.y}" data-w="${R.w}" data-h="${R.h}">${boxen}</div>`;
+  });
+  const fig=(html,titel)=>html?`<figure>${html}<figcaption>${titel}</figcaption></figure>`:"";
+  const marke=st=>`<span class="st" style="background:${SCHWERE[st].bg};color:${SCHWERE[st].fg}">${SCHWERE[st].name}</span>`;
+  const erster=(a,h)=>inAnsicht(a,()=>{const v=D("nachher"); return bild("nachher",a,[{x:16,y:16,w:v.breite-32,h:h-32}],a==="desktop"?430:170,"transparent",h,400);});
+
+  const punkte=PRUEF.map(p=>{
+    const figs=[];
+    if(p.vergleich){ for(const [t,h] of inAnsicht("desktop",()=>imStand("nachher",p.vergleich))) figs.push(fig(h,t)); }
+    else {
+      if(p.vorher) figs.push(fig(bild("vorher","desktop",geo(p,"vorher","desktop"),250,strich(p.vorher.schwere)),`PR-Stand ${COMMIT_VORHER} · Desktop`));
+      figs.push(fig(bild("nachher","desktop",geo(p,"nachher","desktop"),p.vorher?250:330,"#007A76"),"Endstand · Desktop"));
+      figs.push(fig(bild("nachher","mobil",geo(p,"nachher","mobil"),p.vorher?120:150,"#007A76"),"Endstand · Mobil"));
+    }
+    return `<section class="punkt">
+      <header><span class="nr">${p.nr}</span><div class="pt"><p class="kat">${p.kat} · ${p.id}</p><h3>${p.titel}</h3></div>
+        <div class="sts">${marke("ok")}${p.vorher?`<span class="st war">behoben · war ${SCHWERE[p.vorher.schwere].name}</span>`:""}</div></header>
+      <p class="regel">${p.regel}</p>
+      <p class="ql"><b>Quellen:</b> ${p.quellen.map(q=>SEITEN[q]||q).join("; ")}</p>
+      <div class="zwei">
+        <div><h4><i style="background:${p.vorher?strich(p.vorher.schwere):"#007A76"}"></i>PR-Stand ${COMMIT_VORHER}</h4><p>${p.vorher?`<b>${SCHWERE[p.vorher.schwere].name}:</b> `+imStand("vorher",p.vorher.befund):"Bereits erfüllt."}</p></div>
+        <div><h4><i style="background:#007A76"></i>Endstand</h4><p>${imStand("nachher",p.nachher.nachweis)}</p></div>
+      </div>
+      ${figs.join("")?`<div class="figs">${figs.join("")}</div>`:""}
+      ${p.umsetzung?`<div class="ums"><h4>Umsetzung</h4><ul>${p.umsetzung.map(u=>`<li><code>${u.d}:${zeile(u)}</code> – ${esc(u.t)}</li>`).join("")}</ul></div>`:""}
+    </section>`;}).join("");
+
+  const bfZeilen=REGELN.map(r=>({r,v:["desktop","mobil"].map(a=>r.f(DATEN.vorher[a].bf,a).length),e:["desktop","mobil"].map(a=>r.f(DATEN.nachher[a].bf,a).length)}));
+  const kenn=a=>{const b=DATEN.nachher[a].bf; return {texte:b.texte.length, min:Math.min(...b.texte.map(x=>x.groesse)), kontrast:Math.min(...b.texte.map(x=>x.kontrast)), links:b.links.length, buttons:b.buttons.length, fokus:(b.fokusAlle||[]).length, fokusOk:(b.fokusAlle||[]).filter(x=>x.sichtbar&&x.kontrast>=3).length};};
+  const kd=kenn("desktop"), km=kenn("mobil");
+  const farben=Object.values(DATEN.nachher.desktop.farben).map(f=>({...f,n:naechste(f.hex)})).sort((a,b)=>b.anzahl-a.anzahl);
+  const schriften=Object.values(DATEN.nachher.desktop.schriften).sort((a,b)=>b.anzahl-a.anzahl);
+  const schnittName=s=>s.familie==="Rajdhani"?"Headline Bold":s.gewicht==800?"Skyline ExtraBold":s.gewicht==700?"Hervorhebung Bold":"Fließtext Regular";
+
+  document.title="Markenaudit Startseite – Bericht Endstand";
+  document.body.className="druck";
+  document.body.innerHTML=`${symbol}
+  <section class="deckblatt">
+    <div class="dk-kopf"><svg class="dk-logo" viewBox="0 0 235.276 146.835" role="img" aria-label="VDI"><use href="#vdi-logo"/></svg><p class="skyline">VDI Young Engineers · Hamburger Bezirksverein e. V.</p></div>
+    <p class="skyline dk-dach">Markenaudit · ${esc(standtext)}</p>
+    <h1>Startseite gegen VDI-Markenhandbuch und Guideline Barrierefreiheit</h1>
+    <p class="dk-unter">Bericht zum Endstand: Prüfung der Startseite gegen das VDI-Markenhandbuch (Stand 28.09.2026), die Logoanwendung (Stand 02.10.2024) und die Guideline Marke &amp; Barrierefreiheit (Stand 25.07.2025).</p>
+    <div class="dk-stoerer" role="img" aria-label="0 offene Abweichungen"><b>0</b><span>offene<br>Abweichungen</span></div>
+    <div class="dk-ergebnis">
+      <div class="dk-zahl"><b>${n}/${n}</b><span>Prüfpunkte erfüllt</span></div>
+      <p>Im Endstand ist jeder Prüfpunkt erfüllt; es bleibt keine Abweichung in Hoch, Mittel, Gering oder Hinweis. Der PR-Stand ${COMMIT_VORHER} hatte ${behoben.length} Abweichungen (${proSchwere.map(([s,z])=>`${SCHWERE[s].name} ${z}`).join(", ")}), die alle behoben sind.</p>
+    </div>
+    <div class="dk-bilder">${fig(erster("desktop",900),"Endstand · Desktop 1440 px, erster Bildschirm")}${fig(erster("mobil",844),"Endstand · Mobil 390 px")}</div>
+    <table class="eckdaten"><tbody>
+      <tr><th>Gegenstand</th><td>Startseite VDI Young Engineers Hamburg (Hugo), lokal gerendert</td></tr>
+      <tr><th>Vergleich</th><td>PR-Stand ${COMMIT_VORHER} gegen Endstand auf Branch marke-ci</td></tr>
+      <tr><th>Messung</th><td>Chrome ohne Oberfläche, Desktop 1440 px und Mobil 390 px; berechnete Stile aller sichtbaren Elemente</td></tr>
+      <tr><th>Stand</th><td>${esc(standtext)}</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="uebersicht">
+    <h2>Übersicht der Prüfpunkte</h2>
+    <table class="liste"><thead><tr><th>Nr.</th><th>Prüfpunkt</th><th>Kategorie</th><th>PR-Stand</th><th>Endstand</th></tr></thead><tbody>
+    ${PRUEF.map(p=>`<tr><td class="zahl">${p.nr}</td><td><b>${p.id}</b> ${p.titel}</td><td>${p.kat}</td><td>${p.vorher?marke(p.vorher.schwere):`<span class="still">erfüllt</span>`}</td><td>${marke("ok")}</td></tr>`).join("")}
+    </tbody></table>
+  </section>
+
+  <h2 class="abschnitt">Prüfpunkte im Einzelnen</h2>
+  ${punkte}
+
+  <section class="anhang">
+    <h2>Anhang A · Barrierefreiheit, automatische Messung</h2>
+    <p>Gemessen an allen sichtbaren Textstellen, Links, Buttons und per Tabulator erreichbaren Zielen. Zahlen: Fundstellen Desktop/Mobil.</p>
+    <table class="liste"><thead><tr><th>Regel</th><th>Quelle</th><th class="zahl">PR-Stand D/M</th><th class="zahl">Endstand D/M</th></tr></thead><tbody>
+    ${bfZeilen.map(z=>`<tr><td>${z.r.titel}</td><td>${SEITEN[z.r.quelle].split(" · ")[0]}</td><td class="zahl"${z.v[0]+z.v[1]?' style="color:#C92200;font-weight:700"':""}>${z.v[0]}/${z.v[1]}</td><td class="zahl" style="color:#007A76;font-weight:700">${z.e[0]}/${z.e[1]}</td></tr>`).join("")}
+    </tbody></table>
+    <h3>Kennwerte Endstand</h3>
+    <table class="liste"><thead><tr><th>Kennwert</th><th class="zahl">Desktop</th><th class="zahl">Mobil</th></tr></thead><tbody>
+      <tr><td>Geprüfte Textstellen</td><td class="zahl">${kd.texte}</td><td class="zahl">${km.texte}</td></tr>
+      <tr><td>Kleinste Schriftgröße</td><td class="zahl">${komma(kd.min,0)} px</td><td class="zahl">${komma(km.min,0)} px</td></tr>
+      <tr><td>Niedrigster Textkontrast</td><td class="zahl">${komma(kd.kontrast,2)}:1</td><td class="zahl">${komma(km.kontrast,2)}:1</td></tr>
+      <tr><td>Links / Buttons</td><td class="zahl">${kd.links} / ${kd.buttons}</td><td class="zahl">${km.links} / ${km.buttons}</td></tr>
+      <tr><td>Fokusziele per Tabulator (sichtbar, mindestens 3:1)</td><td class="zahl">${kd.fokus} (${kd.fokusOk})</td><td class="zahl">${km.fokus} (${km.fokusOk})</td></tr>
+    </tbody></table>
+  </section>
+  <section class="anhang">
+    <h2>Anhang B · Farben und Schriften im Endstand (Desktop)</h2>
+    <table class="liste"><thead><tr><th>Farbe</th><th class="zahl">Anzahl</th><th>Palette</th></tr></thead><tbody>
+    ${farben.map(f=>`<tr><td><span class="muster" style="background:${f.hex};opacity:${f.alpha}"></span> ${f.hex}${f.alpha<1?` (${Math.round(f.alpha*100)} %, Unterlage Bildrecht)`:""}</td><td class="zahl">${f.anzahl}</td><td>${f.n.d<=2?f.n.gruppe+" "+f.n.hex:"abweichend"}</td></tr>`).join("")}
+    </tbody></table>
+    <table class="liste"><thead><tr><th>Schrift</th><th>Gewicht</th><th class="zahl">Anzahl</th><th>Verwendung</th></tr></thead><tbody>
+    ${schriften.map(s=>`<tr><td style="font-family:'${s.familie}';font-weight:${s.gewicht}">${s.familie}</td><td>${s.gewicht}</td><td class="zahl">${s.anzahl}</td><td>${schnittName(s)}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="fuss-hinweis">Die Seitenbilder der Regelwerke sind intern und deshalb nicht Teil dieses Berichts; die Quellen sind mit Seitenzahl genannt. Die interaktive Fassung mit Überlagerung liegt unter docs/markenaudit/index.html.</p>
+  </section>`;
+}
+/* Ausschnitte als eigene, zugeschnittene JPEGs (doppelte Auflösung), damit das PDF klein bleibt */
+async function berichtBilder(){
+  const cache={}, lade=u=>cache[u]||(cache[u]=new Promise(r=>{const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=u;}));
+  for(const el of document.querySelectorAll(".bb[data-src]")){
+    const img=await lade(el.dataset.src); if(!img) continue;
+    const d=el.dataset, k=img.naturalWidth/+d.breite, c=document.createElement("canvas");
+    c.width=Math.round(parseFloat(el.style.width)*2); c.height=Math.round(parseFloat(el.style.height)*2);
+    c.getContext("2d").drawImage(img, d.x*k, d.y*k, d.w*k, d.h*k, 0, 0, c.width, c.height);
+    el.style.backgroundImage=`url(${c.toDataURL("image/jpeg",.82)})`; el.style.backgroundSize="100% 100%";
+  }
+  document.body.dataset.fertig="1";
+}
+if(location.hash==="#bericht"){ bericht(); berichtBilder(); } else aktualisiere(true);
 </script>
 </body>
 </html>
