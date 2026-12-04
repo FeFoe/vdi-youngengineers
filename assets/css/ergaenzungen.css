@@ -293,6 +293,7 @@ html{overflow-x:clip}
 .fuss-name{margin-top:18px}                     /* Logo 40 px hoch -> Modul 16,7 px */
 @media (max-width:640px){
   .site-in{padding-block:12px;row-gap:12px}     /* Logo 28 px hoch -> Modul 11,7 px (Mindestmaß farbig 3 mm = 11,3 px) */
+  .fuss-logo svg{height:36px}                   /* Modul 15 px <= Seitenrand 16 px (einfarbig mind. 2,5 mm = 9,4 px) */
 }
 
 /* Dachzeile: Nunito Sans Bold, Versalien (S. 99). Auf Weiß in VDI-Blau statt Hellblau (Kontrast WCAG AA) */
