@@ -361,3 +361,19 @@ html{overflow-x:clip}
 .contact{align-items:stretch}
 .cways .cway{flex:1 1 auto}
 @media (min-width:641px){.cway{grid-template-columns:136px minmax(0,1fr) auto}}
+
+/* Filterleiste „Was steht an?“ ruhiger: Beschriftungen ohne Versalien, Chips neutral umrandet,
+   Auswahl hell statt vollflächig blau, Ort und Fach auf breiten Bildschirmen in einer Zeile */
+#filters .flabel{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;min-width:44px;margin-right:0}
+#filters .chip{border-color:var(--line-strong);color:var(--ink);font-weight:600;letter-spacing:0;font-size:14px;padding:5px 12px}
+#filters .chip:hover{border-color:var(--accent);background:var(--surface);color:var(--accent)}
+#filters .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#filters .chip[aria-pressed="true"]:hover{background:var(--label-blau)}
+#filters .chip[aria-pressed="true"] .dot{background:var(--c,var(--accent))}
+#filters .frange output{font-weight:400;min-width:120px}
+#ak-knopf[aria-pressed="true"] .count{background:var(--accent);color:var(--accent-ink)}
+@media (min-width:861px){
+  #filters{column-gap:40px}
+  #filters .frange,#filters .fak{flex-basis:auto}
+  #filters .fgroup{flex-basis:100%}
+}
