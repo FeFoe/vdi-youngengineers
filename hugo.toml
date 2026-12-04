@@ -40,5 +40,5 @@ disableKinds = ["taxonomy", "term", "RSS"]
   traeger = "VDI Hamburger Bezirksverein e. V."
   # Vorschaubild für WhatsApp, LinkedIn, Instagram & Co. (wird automatisch auf 1200 × 630 px zugeschnitten)
   teilenBild = "teilen/vorschau.png"
-  teilenBildAlt = "VDI-Logo mit dem Schriftzug Young Engineers Hamburg"
+  teilenBildAlt = "VDI-Logo und Botschaftenkasten: Dein Ingenieurnetzwerk in Hamburg – VDI Young Engineers, Hamburger Bezirksverein e. V."
   quellcode = "https://github.com/FeFoe/vdi-youngengineers"
