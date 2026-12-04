@@ -1,5 +1,6 @@
 # Vergangene Stammtische der Young Engineers Hamburg (Karte und Fotostreifen).
-# Neuer Eintrag: oben anfügen. geo = [Breite, Länge]; foto = Dateiname unter assets/fotos/ (optional).
+# Neuer Eintrag: oben anfügen. geo = [Breite, Länge]; foto = Dateiname unter assets/fotos/ (optional);
+# fokus = Bildausschnitt für die Titelcollage als CSS object-position, z. B. "50% 70%" (optional).
 - id: st-2026-10
   name: "Mahadosa"
   wann: "Oktober 2026"
@@ -7,6 +8,7 @@
   adresse: "Hein-Hoyer-Straße 60, 20359 Hamburg"
   geo: [53.5528, 9.9632]
   foto: 202610.jpg
+  fokus: "50% 70%"
 - id: st-2026-09
   name: "NOM"
   wann: "September 2026"
