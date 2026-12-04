@@ -344,12 +344,12 @@ html{overflow-x:clip}
 
 /* Hero-Buttons: gleiche Schriftgröße und Höhe, damit beide als Paar wirken */
 .hero-cta{display:grid;width:max-content;max-width:100%}
-.hero-cta .btn{font-size:17px;min-height:48px;padding:10px 20px}
-@media (max-width:420px){.hero-cta{width:100%}.hero-cta .btn{font-size:16px;padding:10px 12px}}
+.hero-cta .btn{font-size:18px;min-height:48px;padding:10px 20px}
+@media (max-width:420px){.hero-cta{width:100%}.hero-cta .btn{padding:10px 6px;gap:6px}}
 /* Luft zwischen Aktionsbanner und Fotostreifen */
 .aktion + .strip{padding-top:40px}
 @media (max-width:860px){.aktion + .strip{padding-top:28px}}
-.hero-cta .mail-klein{margin:2px 0 0;text-align:center;font-size:15px}
+.hero-cta .mail-klein{margin:2px 0 0;text-align:center;font-size:16px}
 .hero-cta .mail-klein a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
 /* Termine: Quelle klein neben „Ganzes Programm ansehen“, Zeile auf Höhe der Knöpfe unter der Karte */
 .vorschau-fuss{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
@@ -365,7 +365,7 @@ html{overflow-x:clip}
 /* Filterleiste „Was steht an?“ ruhiger: Beschriftungen ohne Versalien, Chips neutral umrandet,
    Auswahl hell statt vollflächig blau, Ort und Fach auf breiten Bildschirmen in einer Zeile */
 #filters .flabel{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;min-width:44px;margin-right:0}
-#filters .chip{border-color:var(--line-strong);color:var(--ink);font-weight:600;letter-spacing:0;font-size:14px;padding:5px 12px}
+#filters .chip{font-size:14px;padding:5px 12px}
 #filters .chip:hover{border-color:var(--accent);background:var(--surface);color:var(--accent)}
 #filters .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 #filters .chip[aria-pressed="true"]:hover{background:var(--label-blau)}
