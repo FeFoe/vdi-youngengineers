@@ -280,6 +280,10 @@ html{overflow-x:clip}
   .aktion-in{grid-template-columns:auto minmax(0,1fr);gap:14px}
   .aktion-cta{grid-column:1/-1;flex-direction:row;justify-content:space-between;width:100%}
 }
+/* Rückblick direkt unter dem Aktionsband: .strip hat oben kein Padding, weil sie sonst am Hero hängt.
+   Hier denselben Abstand wie zwischen den Sektionen (.sec 48 px, mobil 36 px). */
+.aktion + .strip{padding-top:48px}
+@media (max-width:640px){.aktion + .strip{padding-top:36px}}
 
 /* ---------- Markenauftritt nach VDI-Markenhandbuch (Stand 28.09.2026) und Guideline Marke & Barrierefreiheit (07/2025) ----------
    Logo: unverändert, ohne Namenszusatz (S. 49), Schutzraum rundum >= 1 VDI-Modul = Signetgröße
