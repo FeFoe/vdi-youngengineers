@@ -573,7 +573,13 @@ function fokus(){
     FOKUS={x:x0,y:y0,w:x1-x0,h:y1-y0}; }
   return FOKUS;
 }
-function baseVB(){ const D=fokus(), cx=D.x+D.w/2, cy=D.y+D.h/2; const r=mapRatio(); const tall=r>D.h/D.w; const w=tall?D.w+30:Math.min(D.h/r, D.w+30); const h=w*r; return {w, h, x:cx-w/2, y:tall?cy-h/2:Math.max(D.y,Math.min(D.y+D.h-h,cy-h/2))}; }
+/* Ist die Karte höher als der Kartenausschnitt (breite Bildschirme), beginnt sie knapp über dem obersten Pin
+   statt mittig, damit oben keine leere Fläche steht */
+function obersterPin(){ const ys=mapPlaces().map(pl=>proj(pl.geo)[1]); return ys.length?Math.min(...ys):null; }
+function baseVB(){ const D=fokus(), cx=D.x+D.w/2, cy=D.y+D.h/2; const r=mapRatio(); const tall=r>D.h/D.w; const w=tall?D.w+30:Math.min(D.h/r, D.w+30); const h=w*r;
+  let y=tall?cy-h/2:Math.max(D.y,Math.min(D.y+D.h-h,cy-h/2));
+  if (tall && D===DATA){ const t=obersterPin(); if (t!==null) y=Math.max(BOUNDS.y, t-56); }
+  return {w, h, x:cx-w/2, y}; }
 let VB=null;
 const mapZoom=()=>VB?baseVB().w/VB.w:1;
 const maxW=()=>Math.min(BOUNDS.w, BOUNDS.h/mapRatio());

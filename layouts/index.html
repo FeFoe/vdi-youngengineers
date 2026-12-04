@@ -3,37 +3,35 @@
 {{- $neu := `<span class="sr-only"> (öffnet neues Fenster)</span>` | safeHTML -}}
 <section class="hero" id="start" aria-labelledby="start-h">
   <div class="wrap hero-in">
-    <p class="dachzeile">VDI Young Engineers · Hamburger Bezirksverein e. V.</p>
-    <div class="hero-kopf">
+    <div class="hero-txt">
+      <p class="dachzeile">VDI Young Engineers · Hamburger Bezirksverein e. V.</p>
       {{- /* Botschaftenkasten: weiße Schrift auf VDI-Blau, letztes Wort in VDI-Hellblau, höchstens 50 Zeichen.
              Zeilen werden in ueberschrift mit „|“ getrennt, damit der Kasten im Modulraster bleibt.
-             Steht vor dem Bild: Er liegt oben links auf der ruhigen Wandfläche und überlappt das Bild
-             um genau 1 Modul, damit kein Gesicht verdeckt wird (MH S. 85, S. 112–114). */ -}}
+             Steht frei auf der Fläche wie im Website-Beispiel der Guideline Barrierefreiheit (S. 24). */ -}}
       {{- $zeilen := split (.Params.ueberschrift | default "Dein|Ingenieurnetzwerk|in Hamburg") "|" -}}
       {{- $worte := split (index $zeilen (sub (len $zeilen) 1)) " " -}}
       <div class="botschaft">
         <h1 id="start-h">{{ range first (sub (len $zeilen) 1) $zeilen }}{{ . }}<br>{{ end }}{{ with first (sub (len $worte) 1) $worte }}{{ delimit . " " }} {{ end }}<span>{{ index $worte (sub (len $worte) 1) }}</span></h1>
       </div>
-      {{- /* Titelbild (1. Bildebene, primäre Bildwelt Menschen): authentisches Foto eines eigenen Stammtischs */ -}}
-      {{- with resources.Get (printf "fotos/%s" (.Params.titelbild | default "202505.jpg")) }}
-      {{- $gross := .Fill "1280x720 webp q78 Center" }}{{ $klein := .Fill "800x600 webp q76 Center" }}
-      <picture class="hero-bild">
-        <source media="(max-width:860px)" srcset="{{ $klein.RelPermalink }}" width="{{ $klein.Width }}" height="{{ $klein.Height }}">
-        <img src="{{ $gross.RelPermalink }}" width="{{ $gross.Width }}" height="{{ $gross.Height }}" alt="{{ $.Params.titelbildAlt }}" fetchpriority="high" decoding="async">
-      </picture>
-      {{- end }}
-    </div>
-    <div class="hero-txt">
       <p class="lede">{{ .Params.einleitung }}</p>
       <div class="hero-cta">
         <a class="btn blue" href="#kontakt" data-wa="community" aria-haspopup="dialog"><span id="wa-ico"></span>WhatsApp-Community beitreten</a>
         <a class="btn insta" href="{{ $k.instagram }}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1"/></svg>Folge uns auf Instagram</a>
+        <p class="mail-klein">oder per E-Mail: <a href="mailto:{{ $k.email }}">{{ $k.email }}</a></p>
       </div>
-      <p class="mail-klein">Lieber per E-Mail? <a href="mailto:{{ $k.email }}">{{ $k.email }}</a></p>
     </div>
     <aside class="nextcard" id="nextcard" aria-label="Nächstes Treffen">
       <noscript><p class="m-text">Die aktuellen Termine findest du in der <a href="{{ "termine/" | relURL }}">Terminliste</a>.</p></noscript>
     </aside>
+    {{- /* Collage: die zwei neuesten Stammtischfotos aus data/stammtische.yaml (aktualisieren sich mit jedem neuen Eintrag)
+           und ein fester Höhepunkt aus titelcollage in content/_index.md. fokus = object-position des Ausschnitts. */ -}}
+    {{- $ks := slice }}{{ range hugo.Data.stammtische }}{{ if and .foto (lt (len $ks) 2) }}{{ $ks = $ks | append (dict "bild" (printf "fotos/%s" .foto) "alt" (printf "Stammtisch %s, %s" .name .wann) "text" (printf "Stammtisch %s · %s" .name .wann) "fokus" .fokus) }}{{ end }}{{ end }}
+    {{- with .Params.titelcollage }}{{ $ks = $ks | append (dict "bild" .bild "alt" .alt "text" .text "fokus" .fokus) }}{{ end }}
+    <figure class="hero-collage">
+      {{- range $i, $k := $ks }}{{ with resources.Get $k.bild }}{{ $b := .Resize (cond (eq $i 0) "800x webp q80" "500x webp q78") }}
+      <div class="kachel{{ if eq $i 0 }} gross{{ end }}"><img src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="{{ $k.alt }}" decoding="async"{{ with $k.fokus }} style="object-position:{{ . | safeCSS }}"{{ end }}>{{ with $k.text }}<span class="kachel-txt" aria-hidden="true">{{ . }}</span>{{ end }}</div>
+      {{- end }}{{ end }}
+    </figure>
   </div>
 </section>
 
@@ -78,7 +76,6 @@
       <p class="sec-lede">Unsere Termine und ausgewählte Veranstaltungen des VDI in und um Hamburg.</p>
     </div>
     <div class="headside">
-      <div class="stand">{{ with hugo.Data.vdi }}{{ with .stand }}Stand <b>{{ (time.AsTime .).Format "02.01.2006" }}</b> · {{ end }}{{ end }}Quelle vdi.de</div>
       <a class="btn sm cal-abo" href="{{ partial "kalender-abo.html" . }}">Kalender abonnieren</a>
       <a class="cal-datei" href="{{ "termine.ics" | relURL }}" download>oder als .ics-Datei</a>
     </div>
@@ -131,7 +128,10 @@
         <aside class="vorschau" aria-labelledby="vorschau-h">
           <h3 class="mini-h" id="vorschau-h">Als Nächstes</h3>
           <ul class="rows" id="vorschau-liste"></ul>
-          <button type="button" class="btn" data-tab-go="programm">Ganzes Programm ansehen</button>
+          <div class="vorschau-fuss">
+            <button type="button" class="btn" data-tab-go="programm">Ganzes Programm ansehen</button>
+            <span class="stand">{{ with hugo.Data.vdi }}{{ with .stand }}Stand {{ (time.AsTime .).Format "02.01.2006" }} · {{ end }}{{ end }}Quelle vdi.de</span>
+          </div>
         </aside>
       </div>
     </section>
@@ -153,7 +153,7 @@
     <div class="sec-head">
       <div>
         <h2 class="sec-h" id="karte-h">Hier waren wir schon</h2>
-        <p class="sec-lede">Seit Januar 2025 jeden Monat ein anderer Ort. Blau: unsere Stammtische, orange: kommende Termine. Tipp auf einen Pin, zoomen und verschieben mit zwei Fingern, Strg + Mausrad oder den Knöpfen.</p>
+        <p class="sec-lede">Seit Januar 2025 jeden Monat ein anderer Ort.</p>
       </div>
     </div>
     <div class="mapgrid">
@@ -168,14 +168,6 @@
         <figcaption>Kartendaten © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a></figcaption>
       </figure>
       <div class="mappanel">
-        <details class="chronik-box">
-          <summary>Alle bisherigen Stammtische als Liste</summary>
-          <ol class="chronik-liste">
-            {{- range hugo.Data.stammtische }}
-            <li><button type="button" class="chronik-btn" data-pin-sel="{{ .id }}"><b>{{ .wann }}</b>: {{ .name }} <span>({{ .art }}, {{ .adresse }})</span></button></li>
-            {{- end }}
-          </ol>
-        </details>
         <form class="suggest" id="suggest" novalidate>
           <h3 class="mini-h">Bring dich ein</h3>
           <p class="sug-note">Die Hamburger Young Engineers leben von euren Ideen. Ob neue Location, Exkursion zu deinem Arbeitgeber oder ein ganz eigenes Format: Schick es uns, wir helfen bei Organisation, Anmeldung über vdi.de und Werbung über unsere Kanäle.</p>
@@ -195,6 +187,14 @@
           <p class="sug-ideas" id="sug-ideas" hidden>Ideen, die gut ankommen: Exkursion zu deinem Arbeitgeber, Werks- oder Laborführung, Vortrag aus deinem Fachgebiet, Bewerbungs- oder Gehalts-Workshop, Spiele- oder Quizabend, Sport wie Bouldern oder Kicker.</p>
           <p class="sug-datenschutz">Die Nachricht wird erst in WhatsApp gesendet, wenn du dort auf Senden tippst. Diese Website speichert nichts davon. <a href="{{ "datenschutz/" | relURL }}#whatsapp">Hinweise zu WhatsApp</a></p>
         </form>
+        <details class="chronik-box">
+          <summary>Alle bisherigen Stammtische als Liste</summary>
+          <ol class="chronik-liste">
+            {{- range hugo.Data.stammtische }}
+            <li><button type="button" class="chronik-btn" data-pin-sel="{{ .id }}"><b>{{ .wann }}</b>: {{ .name }} <span>({{ .art }}, {{ .adresse }})</span></button></li>
+            {{- end }}
+          </ol>
+        </details>
       </div>
     </div>
   </div>

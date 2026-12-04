@@ -160,7 +160,7 @@ ul.tiles .tile{flex:1}
 
 /* Bildrechte liegen immer direkt auf dem Bild */
 .bild-rahmen{position:relative;display:block;line-height:0;flex:none}
-.bild-rahmen .bildrecht{position:absolute;right:4px;bottom:4px;max-width:calc(100% - 8px);padding:2px 6px;border-radius:3px;background:rgba(0,12,25,.72);color:#fff;font-size:13px;line-height:1.5;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bild-rahmen .bildrecht{position:absolute;right:3px;bottom:3px;max-width:calc(100% - 6px);padding:1px 4px;border-radius:2px;background:rgba(0,12,25,.72);color:#fff;font-size:10px;line-height:1.4;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .format-liste .bild-rahmen{margin-bottom:4px}
 .format-liste .bild-rahmen img{margin-bottom:0}
 .bild-rahmen.rund .bildrecht{left:50%;right:auto;bottom:-6px;transform:translateX(-50%);max-width:none}
@@ -298,35 +298,26 @@ html{overflow-x:clip}
    (Guideline S. 17; für Websites statt „VDI-Hellblau dunkler“ aus dem Markenhandbuch S. 104, das auf Weiß nur 1,9:1 erreicht) */
 .dachzeile{margin:0;font-family:var(--f-body);font-weight:800;font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
 
-/* Hero: Hauptseiten-Header der 1. Bildebene mit Foto der primären Bildwelt Menschen (Markenhandbuch S. 66–68),
-   Botschaftenkasten oben links auf der Bildecke wie auf vdi.de (S. 36), darunter Einleitung und nächster Termin */
-.hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 40px;align-items:start;padding-block:32px 48px}
-.hero-in>.dachzeile{grid-column:1/-1}
-/* Kasten oben links, Bild darunter ab Spalte 4: Der Kasten überlappt nur die ruhige Wandecke des Fotos (1 Modul),
-   Gesichter bleiben frei (MH S. 85 Bildausschnitt, S. 112–114 Botschaftenkasten auf dem Bild) */
-.hero-kopf{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.hero-bild{grid-column:4/-1;grid-row:2;margin:0}
-.hero-bild img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg)}
-.hero-kopf .botschaft{grid-column:1/-1;grid-row:1;justify-self:start;z-index:1;margin-bottom:calc(var(--m) * -1)}
-@media (max-width:860px){
-  .hero-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px 34px}
-  .hero-kopf{display:flex;flex-direction:column;align-items:flex-start}
-  .hero-bild{align-self:stretch}
-  .hero-bild img{aspect-ratio:4/3}
-}
-/* Ab 961 px: Einleitung und Buttons rechts neben dem Kasten, darunter Terminkarte und Titelbild,
-   damit die Handlungsaufforderungen im ersten Bildschirm bleiben (Karte beginnt 1 Modul + 24 px unter dem Bildanfang) */
+/* Hero: Dachzeile, Botschaftenkasten, Einleitung und Buttons links, rechts eine hochkant Collage aus den
+   neuesten Stammtischfotos. Der Kasten steht frei auf der Fläche wie im Website-Beispiel der
+   Guideline Barrierefreiheit (S. 24). Auf breiten Bildschirmen steht der nächste Termin nur im Terminbereich. */
+.hero-txt .botschaft{margin-top:calc(var(--m) + 12px)}
+.hero .lede{margin-top:28px}
+.hero-collage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.hero-collage .kachel{position:relative}
+.hero-collage .kachel.gross{grid-column:1/-1}
+.hero-collage img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+.hero-collage .gross img{aspect-ratio:4/3}
+.kachel-txt{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 8px;border-radius:0 0 4px 4px;background:linear-gradient(transparent,rgba(0,12,25,.75));color:#fff;font-size:13px;line-height:1.3;opacity:0;transition:opacity .2s}
+.kachel:hover .kachel-txt{opacity:1}
+@media (prefers-reduced-motion:reduce){.kachel-txt{transition:none}}
+@media (max-width:960px){.hero-in{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:961px){
-  .hero-in{grid-template-columns:repeat(12,minmax(0,1fr));gap:0}
-  .hero-kopf{display:contents}
-  .hero-kopf .botschaft{grid-column:1/8;grid-row:2;align-self:end}
-  .hero-txt{grid-column:8/-1;grid-row:2;align-self:end;padding:0 0 24px 24px}
-  .hero-txt .lede{margin-top:0}
-  .hero-bild{grid-column:5/-1;grid-row:3}
-  .nextcard{grid-column:1/5;grid-row:3;align-self:start;margin:56px 24px 0 0}
-  .hero-in>.dachzeile{margin-bottom:28px}
+  .hero-in{grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:center}
+  .hero-txt{grid-column:1/9;grid-row:1}
+  .hero-collage{grid-column:9/-1;grid-row:1;margin-left:32px}
+  .hero .nextcard{display:none}
 }
-@media (min-width:1100px){.nextcard{margin-top:64px}}
 
 /* Botschaftenkasten (Markenhandbuch S. 107–111, Guideline S. 24) im Raster des VDI-Moduls m:
    Signet 3 × 3 m (Richtwert S. 110), ragt 1 m über Ober- und rechte Kante, Schenkel 1 m ohne optischen Ausgleich (S. 108);
@@ -350,3 +341,39 @@ html{overflow-x:clip}
 /* Reguläre Fließtexte am Desktop 18 px, Teaser und Zusatzinfos 16 px (Guideline S. 18) */
 @media (min-width:861px){.sec-lede,.raus-intro,.sug-note{font-size:18px;line-height:1.5}}
 .person div span{font-size:16px;line-height:1.5}
+
+/* Hero-Buttons: gleiche Schriftgröße und Höhe, damit beide als Paar wirken */
+.hero-cta{display:grid;width:max-content;max-width:100%}
+.hero-cta .btn{font-size:17px;min-height:48px;padding:10px 20px}
+@media (max-width:420px){.hero-cta{width:100%}.hero-cta .btn{font-size:16px;padding:10px 12px}}
+/* Luft zwischen Aktionsbanner und Fotostreifen */
+.aktion + .strip{padding-top:40px}
+@media (max-width:860px){.aktion + .strip{padding-top:28px}}
+.hero-cta .mail-klein{margin:2px 0 0;text-align:center;font-size:15px}
+.hero-cta .mail-klein a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+/* Termine: Quelle klein neben „Ganzes Programm ansehen“, Zeile auf Höhe der Knöpfe unter der Karte */
+.vorschau-fuss{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+@media (min-width:980px){
+  .discover{align-items:stretch}
+  .vorschau-fuss{margin-top:auto;margin-bottom:40px} /* 40px = Hinweiszeile unter den Knöpfen samt Abstand */
+}
+/* Kontakt: Wege-Box so hoch wie beide Personen, Spalte für Beschriftungen breit genug für „Am schnellsten“ */
+.contact{align-items:stretch}
+.cways .cway{flex:1 1 auto}
+@media (min-width:641px){.cway{grid-template-columns:136px minmax(0,1fr) auto}}
+
+/* Filterleiste „Was steht an?“ ruhiger: Beschriftungen ohne Versalien, Chips neutral umrandet,
+   Auswahl hell statt vollflächig blau, Ort und Fach auf breiten Bildschirmen in einer Zeile */
+#filters .flabel{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;min-width:44px;margin-right:0}
+#filters .chip{border-color:var(--line-strong);color:var(--ink);font-weight:600;letter-spacing:0;font-size:14px;padding:5px 12px}
+#filters .chip:hover{border-color:var(--accent);background:var(--surface);color:var(--accent)}
+#filters .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#filters .chip[aria-pressed="true"]:hover{background:var(--label-blau)}
+#filters .chip[aria-pressed="true"] .dot{background:var(--c,var(--accent))}
+#filters .frange output{font-weight:400;min-width:120px}
+#ak-knopf[aria-pressed="true"] .count{background:var(--accent);color:var(--accent-ink)}
+@media (min-width:861px){
+  #filters{column-gap:40px}
+  #filters .frange,#filters .fak{flex-basis:auto}
+  #filters .fgroup{flex-basis:100%}
+}
