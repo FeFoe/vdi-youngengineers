@@ -1,25 +1,31 @@
 
 /* Layout: ruhig und nah an vdi.de — weiße Flächen, Rajdhani-Headlines in VDI-Blau, Nunito Sans für Text, Orange nur für die Anmeldung. */
 :root{
-  --bg:#F3F5F8;
+  /* Nur Farben aus dem VDI-Markenhandbuch (S. 89–91: Hausfarben und Abstufungen 100–10 %).
+     Ausnahme: --fehler als Funktionsfarbe für Fehlermeldungen (S. 92: barrierefreie Funktionsfarben). */
+  --bg:#F3F3F3;            /* Quill Gray 30 % */
   --surface:#FFFFFF;
-  --ink:#000C19;
-  --muted:#4E5B6A;
-  --line:#DDE3EA;
-  --line-strong:#7A8796;
-  --accent:#003DA4;
+  --ink:#000C19;           /* Blue Charcoal */
+  --muted:#686F7A;         /* Blue Charcoal 60 % */
+  --line:#DFE0E0;          /* Quill Gray 80 % */
+  --line-strong:#818790;   /* Blue Charcoal 50 % */
+  --accent:#003DA4;        /* Cobalt */
   --accent-ink:#FFFFFF;
-  --accent-soft:#E9EFF9;
-  --cta:#FE5A00;
+  --accent-soft:#E6ECF6;   /* Cobalt 10 % */
+  --signet:#9DD0F4;        /* Jordy Blue */
+  --cta:#FE5000;           /* International Orange */
   --cta-ink:#000C19;
-  --g-ye:#003DA4;
-  --g-yenet:#0078C1;
-  --g-hh:#3E5068;
-  --g-nord:#5F6B79;
-  --g-vdi:#00796B;
-  --save:#1D7A4C;
-  --skip:#B3261E;
-  --warn:#A64400;
+  --g-ye:#003DA4;          /* Cobalt */
+  --g-yenet:#3364B6;       /* Cobalt 80 % */
+  --g-hh:#363F4D;          /* Blue Charcoal 80 % */
+  --g-nord:#686F7A;        /* Blue Charcoal 60 % */
+  --g-vdi:#00C7B1;         /* Caribbean Green */
+  --save:#003DA4;          /* Cobalt */
+  --skip:#363F4D;          /* Blue Charcoal 80 % */
+  --warn:#FE5000;          /* International Orange */
+  --warn-soft:#FFDECC;     /* Orange 20 % */
+  --ok-soft:#CCF4EF;       /* Caribbean Green 20 % */
+  --fehler:#B3261E;
   --shadow:0 1px 2px rgba(0,12,25,.06),0 6px 20px rgba(0,12,25,.07);
   --f-display:"Rajdhani","Arial Narrow",Arial,sans-serif;
   --f-body:"Nunito Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -81,8 +87,8 @@ main{padding-block:28px 48px}
 .stack{transition:margin-bottom .25s ease}
 .band{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
 .ico-tile{width:44px;height:44px;border-radius:8px;background:color-mix(in srgb,var(--c) 11%,var(--surface));display:grid;place-items:center;flex:none}
-.ico{width:36px;height:36px;color:var(--c);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--c,var(--accent))}
+.ico{width:36px;height:36px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink)}
 .sc-body{padding:14px 20px 16px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .sc-title{font-family:var(--f-display);font-weight:700;font-size:27px;line-height:1.1;margin:0;color:var(--ink);text-wrap:balance}
 .sc-text{margin:0;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -90,12 +96,12 @@ main{padding-block:28px 48px}
 .badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--muted)}
 .badge.tipp{background:var(--accent-soft);color:var(--accent)}
 .badge.closed{background:color-mix(in srgb,var(--skip) 12%,var(--surface));color:var(--skip)}
-.badge.warn{background:color-mix(in srgb,var(--warn) 13%,var(--surface));color:var(--warn)}
+.badge.warn{background:var(--warn-soft);color:var(--ink)}
 .rstate{font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
-.rstate.warn{color:var(--warn)}
+.rstate.warn{color:var(--ink)}
 .rstate.closed{color:var(--skip)}
 .sf dd.reg-closed{color:var(--skip)}
-.badge.today{background:color-mix(in srgb,var(--save) 14%,var(--surface));color:var(--save)}
+.badge.today{background:var(--ok-soft);color:var(--ink)}
 .sf{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:auto 0 0;background:var(--surface)}
 .sf div{padding:9px 20px 10px;border-top:1px solid var(--line);min-width:0}
 .sf div:nth-child(-n+2){border-top:0}
@@ -224,10 +230,7 @@ section[id]{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
 .site-in{display:flex;align-items:center;gap:20px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
 .brand-logo{display:flex;align-items:center;padding-right:12px;border-right:1px solid var(--line);border-radius:4px}
-.brand-logo svg{display:block;height:32px;width:auto;aspect-ratio:982/614}
-.brand-txt{display:flex;flex-direction:column;line-height:1.1}
-.brand-txt b{font-family:var(--f-display);font-size:19px;font-weight:700;color:var(--accent)}
-.brand-txt span{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.brand-logo svg{display:block;height:32px;width:auto;aspect-ratio:235.276/146.835}
 .nav{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;padding:7px 10px;border-radius:6px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}

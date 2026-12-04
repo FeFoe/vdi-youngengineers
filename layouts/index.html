@@ -4,7 +4,14 @@
 <section class="hero" id="start" aria-labelledby="start-h">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <h1 id="start-h">{{ .Params.ueberschrift | default "Dein Ingenieurnetzwerk in Hamburg" }}</h1>
+      <p class="dachzeile">VDI Young Engineers · Hamburger Bezirksverein e. V.</p>
+      {{- /* Botschaftenkasten (Brand Hub): weiße Schrift auf VDI-Blau, letztes Wort in VDI-Hellblau, max. 50 Zeichen,
+             Signet oben rechts versetzt, weder im Anschnitt noch oben anstoßend */ -}}
+      {{- $titel := .Params.ueberschrift | default "Dein Ingenieurnetzwerk in Hamburg" -}}
+      {{- $worte := split $titel " " -}}
+      <div class="botschaft">
+        <h1 id="start-h">{{ delimit (first (sub (len $worte) 1) $worte) " " }} <span>{{ index $worte (sub (len $worte) 1) }}</span></h1>
+      </div>
       <p class="lede">{{ .Params.einleitung }}</p>
       <div class="hero-cta">
         <a class="btn blue" href="#kontakt" data-wa="community" aria-haspopup="dialog"><span id="wa-ico"></span>WhatsApp-Community beitreten</a>
@@ -16,7 +23,6 @@
       <noscript><p class="m-text">Die aktuellen Termine findest du in der <a href="{{ "termine/" | relURL }}">Terminliste</a>.</p></noscript>
     </aside>
   </div>
-  <svg class="ye-signet" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 2h18v18h-6V8H12z"/><path d="M2 12h18v18h-6V18H2z"/></svg>
 </section>
 
 {{- /* Befristete Aktionskarte (erster Link mit hervor + karte in data/links.yaml, nur bis zum Datum bis) */ -}}
@@ -27,7 +33,6 @@
 {{- with $aktion }}
 <section class="aktion" aria-labelledby="aktion-h">
   <div class="wrap aktion-in">
-    <svg class="aktion-signet" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 2h18v18h-6V8H12z"/><path d="M2 12h18v18h-6V18H2z"/></svg>
     <p class="aktion-datum" aria-hidden="true"><b>{{ .karte.tag }}</b>{{ .karte.monat }}</p>
     <div class="aktion-txt">
       <h2 id="aktion-h">{{ .titel }}</h2>

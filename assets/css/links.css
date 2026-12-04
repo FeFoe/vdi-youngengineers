@@ -3,12 +3,12 @@
 .links-seite::before{background:var(--accent)}
 .lk{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
 .lk-kopf{position:relative;text-align:center;color:#fff;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.lk-signet-bg{position:absolute;top:-70px;right:-90px;width:220px;height:220px;fill:#9DD0F4;opacity:.16;pointer-events:none}
-.lk-logo{--logo-blau:#003DA4;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,12,25,.25)}
-.lk-logo svg{width:58px;height:auto;aspect-ratio:982/614}
+/* Logo direkt auf VDI-Blau, monochrom weiß, ohne Hintergrundform (Markenhandbuch S. 35); Schutzraum 1 Modul */
+.lk-logo{--logo-blau:#fff;--logo-signet:#fff;display:block;padding:19px;border-radius:4px}
+.lk-logo svg{display:block;height:44px;width:auto;aspect-ratio:235.276/146.835}
 .lk-titel{font-family:var(--f-display);font-weight:700;font-size:32px;line-height:1.05;color:#fff;margin:4px 0 0}
 .lk-titel span{display:block;font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9DD0F4;margin-bottom:4px}
-.lk-bio{margin:0;max-width:36ch;font-size:15px;line-height:1.45;color:#E4EEFB}
+.lk-bio{margin:0;max-width:36ch;font-size:15px;line-height:1.45;color:#E6ECF6}
 .lk-social{display:flex;gap:10px;margin-top:2px}
 .lk-social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;border:1px solid rgba(255,255,255,.35)}
 .lk-social a:hover{background:rgba(255,255,255,.12)}
@@ -32,8 +32,8 @@
 .lk-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
 .lk-txt b{font-size:16px;line-height:1.25}
 .lk-txt span{font-size:13.5px;line-height:1.35;color:var(--muted)}
-.lk-wa .lk-ico{background:#E3F3EA;color:var(--save)}
-.lk-insta .lk-ico{background:#FCE8EE;color:#B0275B}
+.lk-wa .lk-ico{background:var(--accent-soft);color:var(--accent)}
+.lk-insta .lk-ico{background:var(--accent-soft);color:var(--accent)}
 .lk-hervor{box-shadow:0 0 0 3px #9DD0F4,0 4px 14px rgba(0,12,25,.28)}
 .lk-hervor .lk-ico{background:var(--accent);color:#fff}
 .lk-datum{flex:none;width:42px;height:46px;border-radius:10px;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1.1}
@@ -42,6 +42,6 @@
 
 .lk-web{margin-top:10px;background:#fff;border-color:#fff;color:var(--accent)}
 .lk-web:hover{filter:none;background:var(--accent-soft)}
-.lk-fuss{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:10px;font-size:13px;color:#C9DAF3}
+.lk-fuss{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:10px;font-size:13px;color:#CCD8ED}
 .lk-fuss a{color:#fff}
 @media (prefers-reduced-motion:reduce){.lk-btn{transition:none}.lk-btn:hover{transform:none}}

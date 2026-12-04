@@ -21,9 +21,7 @@ main.start{padding:0}
 
 /* Young-Engineers-Signet als Gestaltungselement (doppeltes VDI-Signet, Hellblau) */
 .hero{position:relative;overflow:hidden}
-.ye-signet{position:absolute;right:-40px;top:-30px;width:300px;height:300px;fill:#9DD0F4;opacity:.35;pointer-events:none}
 .hero-in{position:relative;z-index:1}
-@media (max-width:860px){.ye-signet{width:180px;height:180px;right:-50px;top:-40px}}
 
 /* Kontakt: WhatsApp als Hauptweg, E-Mail immer klein dabei */
 .mail-klein{margin:10px 0 0;font-size:14px;color:var(--muted)}
@@ -33,7 +31,7 @@ main.start{padding:0}
 .cway-haupt .cval{font-family:var(--f-display);font-size:20px;color:var(--accent)}
 .quiz-antworten{flex-direction:row!important;flex-wrap:wrap}
 .quiz-antworten .btn{flex:1 1 30%;width:auto!important}
-.quiz-fehler{margin:0;color:var(--skip);font-weight:700}
+.quiz-fehler{margin:0;color:var(--fehler);font-weight:700}
 .quiz-mail{font-size:14px}
 
 /* Kalender-Abo */
@@ -66,7 +64,7 @@ ul.tiles .tile{flex:1}
 .tl p{margin:0}
 .tl-wann{font-weight:700;color:var(--muted);font-size:14px}
 .tl-teaser{color:var(--muted);margin-top:4px!important}
-.tl-hinweis{color:var(--skip);font-weight:700}
+.tl-hinweis{color:var(--fehler);font-weight:700}
 .tl-fakten{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px}
 .tl-fakten dt{font-weight:700}
 .tl-fakten dd{margin:0}
@@ -88,14 +86,12 @@ ul.tiles .tile{flex:1}
 @media (max-width:640px){.mpop .mp-foto{width:150px;margin-bottom:6px}}
 
 /* Kopf und Fuß: erst Hamburger Bezirksverein, dann Young Engineers */
-.brand-txt span{order:0}
-.brand-txt b{order:1}
 
 /* Fußzeile: VDI-blaues Band, Logo negativ, doppeltes YE-Signet als einziges Schmuckelement */
-.fuss{position:relative;overflow:hidden;background:var(--accent);color:#fff;font-size:15px;--logo-blau:#fff}
+.fuss{position:relative;overflow:hidden;background:var(--accent);color:#fff;font-size:15px;--logo-blau:#fff;--logo-signet:#fff}
 .fuss-in{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px 40px;padding-block:48px 28px;position:relative;z-index:1}
 .fuss-logo{display:inline-block;border-radius:4px}
-.fuss-logo svg{display:block;height:40px;width:auto;aspect-ratio:982/614}
+.fuss-logo svg{display:block;height:40px;width:auto;aspect-ratio:235.276/146.835}
 .fuss-name{margin:14px 0 0;display:flex;flex-direction:column;font-weight:700;font-size:15px;line-height:1.25;color:#9DD0F4}
 .fuss-name b{font-family:var(--f-display);font-size:28px;line-height:1.05;color:#fff}
 .fuss-text{margin:10px 0 0;max-width:34ch;color:#fff;opacity:.9}
@@ -106,9 +102,8 @@ ul.tiles .tile{flex:1}
 .fuss-spalte a:hover{text-decoration-color:#9DD0F4;color:#9DD0F4}
 .fuss :focus-visible{outline-color:#fff}
 .fuss-copy{grid-column:1/-1;margin:8px 0 0;padding-top:18px;border-top:1px solid rgba(157,208,244,.35);font-size:13px;color:#fff;opacity:.85}
-.fuss-signet{position:absolute;right:-70px;bottom:-90px;width:340px;height:340px;fill:#9DD0F4;opacity:.18;pointer-events:none}
 @media (max-width:900px){.fuss-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fuss-marke{grid-column:1/-1}}
-@media (max-width:520px){.fuss-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px 24px}.fuss-signet{width:220px;height:220px;right:-60px;bottom:-60px}}
+@media (max-width:520px){.fuss-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px 24px}}
 
 /* Karte: so hoch wie „Bring dich ein“, Mindesthöhe verhindert Springen beim Wechsel der Formular-Art */
 @media (min-width:861px){
@@ -204,8 +199,8 @@ html{scroll-padding-top:90px}
 @media (max-width:640px){html{scroll-padding-top:130px}}
 .strip-h{font-size:26px;line-height:1.12}
 .sec-h,.mehr-h,.format-name,.nc-title,.sc-title,.d-title,.m-title,.step h3,.cway-haupt .cval,.fuss-name b{line-height:1.12}
-.mp-when.up{color:var(--warn)}
-.badge.today{color:#155C39}
+.mp-when.up{color:var(--ink)}
+.badge.today{color:var(--ink)}
 .wlabel{opacity:.85}
 .nc-title{margin:2px 0 0}
 .cd .sr-only{position:absolute}
@@ -273,17 +268,41 @@ html{overflow-x:clip}
 /* Befristete Aktionskarte unter dem Hero (data/links.yaml: hervor + karte + bis) */
 .aktion{background:var(--accent);color:#fff;position:relative;overflow:hidden}
 .aktion-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;padding-block:20px;position:relative}
-.aktion-signet{position:absolute;right:-24px;top:50%;width:130px;height:130px;transform:translateY(-50%);fill:#fff;opacity:.08;pointer-events:none}
 .aktion-datum{margin:0;min-width:84px;padding:8px 12px;border-radius:10px;background:#fff;color:var(--accent);display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;line-height:1.15;text-align:center}
 .aktion-datum b{font-family:var(--f-display);font-size:26px;line-height:1}
 .aktion-txt h2{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,28px);line-height:1.1;margin:0;color:#fff}
-.aktion-txt p{margin:4px 0 0;font-size:15px;color:#E4EEFB}
+.aktion-txt p{margin:4px 0 0;font-size:15px;color:#E6ECF6}
 .aktion-cta{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
-.aktion-cta span{font-size:12.5px;color:#E4EEFB}
+.aktion-cta span{font-size:12.5px;color:#E6ECF6}
 .aktion-btn{background:#fff;color:var(--accent);border-color:#fff}
-.aktion-btn:hover{background:#E9EFF9}
+.aktion-btn:hover{background:#E6ECF6}
 .aktion-btn:focus-visible{outline:3px solid #9DD0F4;outline-offset:3px}
 @media (max-width:720px){
   .aktion-in{grid-template-columns:auto minmax(0,1fr);gap:14px}
   .aktion-cta{grid-column:1/-1;flex-direction:row;justify-content:space-between;width:100%}
 }
+
+/* ---------- Markenauftritt nach VDI-Markenhandbuch (Stand 28.09.2026) ----------
+   Logo: unverändert, ohne Namenszusatz (S. 49), Schutzraum rundum >= 1 VDI-Modul = Signetgröße
+   = 26,05 % der Logobreite = 0,4174 × Logohöhe (S. 31), links in der Kopfzeile (S. 36),
+   auf farbigen Flächen monochrom weiß ohne Hintergrund (S. 35). */
+.brand{gap:0}
+.brand-logo{padding:0;border:0;border-radius:0}
+.site-in{padding-block:14px}                    /* Logo 32 px hoch -> Modul 13,4 px */
+.fuss-logo{padding:0;margin:0}
+.fuss-name{margin-top:18px}                     /* Logo 40 px hoch -> Modul 16,7 px */
+@media (max-width:640px){
+  .site-in{padding-block:12px;row-gap:12px}     /* Logo 28 px hoch -> Modul 11,7 px (Mindestmaß farbig 3 mm = 11,3 px) */
+}
+
+/* Dachzeile: Nunito Sans Bold, Versalien (S. 99). Auf Weiß in VDI-Blau statt Hellblau (Kontrast WCAG AA) */
+.dachzeile{margin:0 0 18px;font-family:var(--f-body);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* Botschaftenkasten (Brand Hub): Fläche in VDI-Blau, Schrift weiß und linksbündig, letztes Wort in VDI-Hellblau,
+   hellblaues Signet oben rechts für die räumliche Wirkung – nicht im Anschnitt, nicht oben anstoßend */
+.botschaft{--s:clamp(44px,7vw,72px);position:relative;display:inline-block;max-width:100%;margin:calc(var(--s) * .5) calc(var(--s) * .5) 0 0;padding:clamp(18px,2.6vw,28px) clamp(20px,3vw,32px);background:var(--accent);isolation:isolate}
+.botschaft::before{content:"";position:absolute;z-index:-1;top:calc(var(--s) * -.5);right:calc(var(--s) * -.5);width:var(--s);height:var(--s);background:var(--signet);
+  clip-path:polygon(0 0,100% 0,100% 100%,69.4% 100%,69.4% 30.8%,0 30.8%)}
+.hero .botschaft h1{margin:0;color:#fff;font-size:clamp(30px,4.4vw,48px);line-height:1.05;text-wrap:balance}
+.hero .botschaft h1 span{color:var(--signet)}
+.hero .lede{margin-top:22px}
