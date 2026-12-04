@@ -35,6 +35,6 @@ Diese Website enthält Links zu externen Websites, auf deren Inhalte wir keinen 
 
 ## Marken, Bilder und Lizenzen
 
-Das VDI-Logo und das Signet der Young Engineers sind Marken des VDI Verein Deutscher Ingenieure e. V. Porträtfotos: © Nadine Grenningloh. Fotos der Stammtische und Treffen: VDI Hamburger Bezirksverein e. V. – Young Engineers. Deutscher Ingenieurtag 2025: © Julian Huke Photography. Kartendaten: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Schriften Rajdhani und Nunito Sans: SIL Open Font License 1.1.
+Das VDI-Logo und das Signet der Young Engineers sind Marken des VDI Verein Deutscher Ingenieure e. V. Porträtfotos: © Nadine Grenningloh. Fotos der Stammtische und Treffen: VDI Hamburger Bezirksverein e. V. – Young Engineers. Deutscher Ingenieurtag 2025: © Julian Huke Photography. Young Engineers Kongress 2026: © Tom Bauer Foto. Kartendaten: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Schriften Rajdhani und Nunito Sans: SIL Open Font License 1.1.
 
 Der Quellcode dieser Website ist Open Source (MIT-Lizenz). Texte, Fotos und Marken sind davon ausgenommen und dürfen nicht ohne Erlaubnis weiterverwendet werden.

@@ -2,7 +2,7 @@
 # Die Treffen selbst stehen in data/ueberregional.yaml (Feld format). Angezeigt wird ein Auszug.
 - id: kongress
   name: Young Engineers Kongress & Day, Deutscher Ingenieurtag (DIT)
-  text: Jährlich bundesweit – alle zwei Jahre als Young Engineers Day beim Deutschen Ingenieurtag, dazwischen als eigener Kongress.
+  text: "Jährlich bundesweit, 2025 gemeinsam mit dem Deutschen Ingenieurtag. Ab 2027 neu: der Young Engineers Day beim Deutschen Ingenieurtag."
 - id: eye
   name: EYE-Konferenz
   text: European Young Engineers – junge Ingenieurinnen und Ingenieure aus ganz Europa, zweimal im Jahr in einer anderen Stadt.

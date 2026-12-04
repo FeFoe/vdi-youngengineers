@@ -48,6 +48,7 @@
   ort: "Stuttgart"
   text: "Der Young Engineers Kongress fand in Stuttgart statt und versammelte Young Engineers aus ganz Deutschland."
   bild: stuttgart.jpg
+  bildrecht: "© Tom Bauer Foto"
 - datum: "2025-09"
   titel: "Regionalrunde Nordwest 2025 in Lingen"
   art: "Regionalrunde Nordwest"
@@ -63,7 +64,7 @@
   bild: dresden.jpg
 - datum: "2025-05"
   titel: "Young Engineers Kongress 2025 mit dem Deutschen Ingenieurtag"
-  art: "Day beim DIT"
+  art: "Kongress beim DIT"
   format: kongress
   ort: "Düsseldorf"
   text: "Der Young Engineers Kongress fand gemeinsam mit dem Deutschen Ingenieurtag in Düsseldorf statt."
@@ -126,7 +127,7 @@
   bild: 1676806850845-97ae96df2e55.jpg
 - datum: "2023-05"
   titel: "Deutscher Ingenieurtag 2023"
-  art: "Day beim DIT"
+  art: "Ingenieurtag"
   format: kongress
   ort: "Berlin"
   text: "Der Deutsche Ingenieurtag 2023 in Berlin fand nach der Corona-Zeit wieder in Präsenz statt, mit rund 300 Teilnehmenden. Etwa 30 Engagierte kamen aus dem VDI-Netzwerk."
