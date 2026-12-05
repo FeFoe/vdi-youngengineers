@@ -1,7 +1,7 @@
 # VDI Hamburger Bezirksverein e. V. – Young Engineers
 
 [![Prüfen](https://github.com/FeFoe/vdi-youngengineers/actions/workflows/pruefen.yml/badge.svg)](https://github.com/FeFoe/vdi-youngengineers/actions/workflows/pruefen.yml)
-[![Hugo](https://img.shields.io/badge/Hugo-0.169-FF4088?logo=hugo&logoColor=white)](https://gohugo.io)
+[![Hugo](https://img.shields.io/badge/Hugo-neueste%20Version-FF4088?logo=hugo&logoColor=white)](https://gohugo.io)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-003DA4)](LICENSE)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-003DA4)](content/barrierefreiheit.md)
 

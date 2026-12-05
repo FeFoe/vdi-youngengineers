@@ -19,7 +19,6 @@ case "$MODUS" in
   *) echo "Aufruf: $0 --vorschau PASSWORT | --oeffentlich | --live" >&2; exit 1 ;;
 esac
 
-HUGO_VERSION="0.169.0"
 REPO_URL="${YE_REPO_URL:-https://github.com/FeFoe/vdi-youngengineers.git}"
 DOMAINS="${YE_DOMAINS:-vdiye.foerster.engineer}"
 BASEURL="${YE_BASEURL:-https://vdiye.foerster.engineer/}"
@@ -29,12 +28,20 @@ echo "== Pakete"
 apt-get update -qq
 apt-get install -y -qq git python3 caddy curl ca-certificates >/dev/null
 
-if ! hugo version 2>/dev/null | grep -q "v${HUGO_VERSION}"; then
+# Hugo extended immer in der neuesten Version (nie festnageln); Prüfsumme aus dem Release verifizieren
+HUGO_VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/gohugoio/hugo/releases/latest | sed -E 's#.*/tag/v##')
+[[ "$HUGO_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Neueste Hugo-Version nicht ermittelbar: '$HUGO_VERSION'" >&2; exit 1; }
+if ! hugo version 2>/dev/null | grep -q "v${HUGO_VERSION}-"; then
   echo "== Hugo ${HUGO_VERSION}"
   ARCH=$(dpkg --print-architecture)
-  curl -fsSLo /tmp/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-${ARCH}.deb"
-  apt-get install -y -qq /tmp/hugo.deb >/dev/null
-  rm -f /tmp/hugo.deb
+  DATEI="hugo_extended_${HUGO_VERSION}_linux-${ARCH}.deb"
+  URL="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+  TMP=$(mktemp -d)
+  curl -fsSLo "$TMP/$DATEI" "$URL/$DATEI"
+  curl -fsSLo "$TMP/checksums.txt" "$URL/hugo_${HUGO_VERSION}_checksums.txt"
+  (cd "$TMP" && grep " ${DATEI}\$" checksums.txt | sha256sum -c --quiet -)
+  apt-get install -y -qq "$TMP/$DATEI" >/dev/null
+  rm -rf "$TMP"
 fi
 
 echo "== Benutzer und Repository"
