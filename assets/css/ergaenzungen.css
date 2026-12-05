@@ -112,7 +112,10 @@ ul.tiles .tile{flex:1}
   .mappanel{min-height:var(--karte-h,600px)}
   .mapbox svg#map{min-height:480px!important}
   .mapbox{display:flex;flex-direction:column}
-  .mapbox svg#map{flex:1 1 auto!important;height:0!important;min-height:0!important}
+  .mapbox svg#map{flex:1 1 auto!important;height:0!important;min-height:0!important;contain:size}
+  /* contain:size: Die Höhe der Karte kommt nur aus der Spalte, nie aus der viewBox. Safari leitet sonst aus der
+     viewBox ein Seitenverhältnis ab; weil die viewBox beim Ziehen an die Kartenhöhe angepasst wird (mapRatio),
+     wuchs die Karte bei jedem Verschieben weiter. */
 }
 
 /* „Mehr vom VDI“: Angebote (links) und „Raus aus Hamburg“ (rechts), beide Spalten gleich aufgebaut */
