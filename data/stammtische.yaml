@@ -1,6 +1,14 @@
 # Vergangene Stammtische der Young Engineers Hamburg (Karte und Fotostreifen).
 # Neuer Eintrag: oben anfügen. geo = [Breite, Länge]; foto = Dateiname unter assets/fotos/ (optional);
 # fokus = Bildausschnitt für die Titelcollage als CSS object-position, z. B. "50% 70%" (optional).
+- id: st-2026-11
+  name: "Marché de Noël"
+  wann: "November 2026"
+  art: "Weihnachtsmarkt"
+  adresse: "Stadthöfe (Bleichenhof), Große Bleichen 35, 20354 Hamburg"
+  geo: [53.5517, 9.9876]
+  foto: 202611.jpg
+  fokus: "50% 75%"
 - id: st-2026-10
   name: "Mahadosa"
   wann: "Oktober 2026"
